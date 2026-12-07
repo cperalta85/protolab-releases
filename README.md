@@ -6,9 +6,12 @@ Este repositorio solo publica la app. Descárgala desde **[Releases](../../relea
 
 ## Instalar
 
-1. Descarga `ProtoLab-<versión>-macOS.zip` del último release.
-2. Descomprímelo y arrastra **ProtoLab.app** a Aplicaciones.
-3. La primera vez, ábrela con clic derecho › **Abrir** (la app no está firmada con un certificado de Apple).
+1. Descarga `ProtoLab-<versión>-macOS.zip` del último release, descomprímelo y arrastra **ProtoLab.app** a Aplicaciones.
+2. Ábrela con doble clic. Como la app aún no está firmada por Apple, macOS mostrará un aviso de que no puede verificarla: pulsa **OK** (no la muevas a la papelera).
+3. Ve a **Ajustes del Sistema › Privacidad y seguridad**, baja hasta la sección **Seguridad** y pulsa **Abrir igualmente** junto a «Se bloqueó el uso de ProtoLab». Confirma con tu contraseña o Touch ID.
+4. Listo: desde ahí se abre normalmente. Solo hay que hacerlo la primera vez (y otra vez tras instalar una versión nueva).
+
+Alternativa en la Terminal, si prefieres: `xattr -dr com.apple.quarantine /Applications/ProtoLab.app`
 
 ## Requisitos
 
