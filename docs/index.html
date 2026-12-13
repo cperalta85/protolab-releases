@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtoLab — Prototipos que se presentan, se comparten y se prueban</title>
+<meta name="description" content="ProtoLab es la app para Mac que convierte tus prototipos React + Vite o HTML en un mapa navegable, los comparte con un link y los pone a prueba con usuarios reales y sintéticos.">
+<meta property="og:title" content="ProtoLab — Del prototipo a la evidencia">
+<meta property="og:description" content="Mapa de prototipo, presentación, links públicos, feedback con pines y pruebas de usabilidad en una sola app para Mac.">
+<meta property="og:image" content="https://cperalta85.github.io/protolab-releases/assets/og-icon.png">
+<meta property="og:url" content="https://cperalta85.github.io/protolab-releases/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0714; --bg-2:#100b1f; --surface:#151027; --surface-2:#1c1634;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --text:#f5f2ff; --muted:#a39bc2; --dim:#6f6890;
+  --violet:#5730f5; --violet-2:#7035f6; --purple:#a009f4; --magenta:#d929ee; --pink:#ff5c88; --amber:#ffac35; --deep:#3007ad;
+  --grad:linear-gradient(90deg,#a009f4 0%,#d929ee 32%,#ff5c88 65%,#ffac35 100%);
+  --grad-cool:linear-gradient(160deg,#3007ad,#5730f5 46%,#7035f6);
+  --radius:18px;
+  --display:'Inter Tight',Inter,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--grad)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.05}
+h2{font-size:clamp(34px,4.6vw,56px);font-weight:700;margin:18px 0 18px}
+.lead{color:var(--muted);font-size:clamp(17px,1.5vw,19px);max-width:620px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 Inter,sans-serif;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+.btn-primary{background:var(--text);color:#140b2b;box-shadow:0 10px 40px -10px rgba(217,41,238,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(217,41,238,.8)}
+.btn-ghost{color:var(--text);border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn svg{width:18px;height:18px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,7,20,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;height:72px;gap:40px}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px/1 var(--display);letter-spacing:-.02em}
+.brand img{width:30px;height:30px}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav .btn{height:38px;padding:0 16px;font-size:14px;margin-left:auto}
+
+/* Hero */
+.hero{position:relative;padding:150px 0 40px;text-align:center;isolation:isolate}
+.hero-glow{position:absolute;inset:-200px 0 auto;height:900px;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 40% at 30% 30%,rgba(160,9,244,.35),transparent 70%),radial-gradient(35% 35% at 72% 28%,rgba(255,92,136,.25),transparent 70%),radial-gradient(45% 40% at 50% 60%,rgba(87,48,245,.3),transparent 70%)}
+.hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(60% 50% at 50% 30%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(60% 50% at 50% 30%,#000 20%,transparent 80%);opacity:.6}
+.hero-mark{width:92px;height:92px;margin:0 auto 28px;filter:drop-shadow(0 20px 50px rgba(217,41,238,.45));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);font-size:13px;color:var(--muted);margin-bottom:26px}
+.pill b{font:600 11px/1 var(--mono);color:#140b2b;background:var(--grad);padding:5px 8px;border-radius:999px;letter-spacing:.04em}
+.hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:800;max-width:980px;margin:0 auto}
+.hero .lead{margin:26px auto 36px;max-width:660px}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-meta{margin-top:18px;font-size:13px;color:var(--dim)}
+
+/* App window mock */
+.stage{margin:72px auto 0;max-width:1120px;position:relative}
+.stage::before{content:"";position:absolute;inset:8% 6% -6%;background:var(--grad);filter:blur(90px);opacity:.28;z-index:-1;border-radius:50%}
+.window{border-radius:16px;border:1px solid var(--line-2);background:linear-gradient(#18122d,#110c21);box-shadow:0 50px 120px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;text-align:left}
+.win-bar{display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#3a3354}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.win-title{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:500}
+.win-title small{color:var(--dim);font-weight:400}
+.seg{display:flex;background:rgba(255,255,255,.05);border-radius:8px;padding:3px;margin-left:auto}
+.seg span{padding:4px 12px;border-radius:6px;font-size:12px}
+.seg span.on{background:rgba(255,255,255,.1);color:var(--text)}
+.win-btn{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600}
+.win-btn.share{background:var(--violet);color:#fff}
+.win-btn.present{border:1px solid var(--line-2);color:var(--text)}
+.win-body{display:grid;grid-template-columns:1fr 250px}
+.canvas{position:relative;aspect-ratio:1000/560;background-color:#0e0a1c;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;overflow:hidden}
+.canvas svg.wires{position:absolute;inset:0;width:100%;height:100%}
+.wire{fill:none;stroke-width:2.2;stroke-linecap:round}
+.wire.flow{stroke-dasharray:6 10;animation:dash 1.6s linear infinite}
+.wire.sub{stroke-dasharray:3 6;stroke:#7b70a8;stroke-width:1.6}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.node{position:absolute;width:14%;transform:translate(-50%,-50%)}
+.node .lbl{font:500 11px/1 Inter;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.node .lbl em{overflow:hidden;text-overflow:ellipsis}
+.node .lbl em{font:400 10px var(--mono);color:var(--dim);font-style:normal}
+.screen{aspect-ratio:3/3.4;border-radius:8px;background:#f6f4fc;padding:9% 9%;display:flex;flex-direction:column;gap:7%;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);overflow:hidden}
+.node.active .screen{outline:2px solid var(--magenta);outline-offset:3px}
+.s-bar{height:6%;border-radius:3px;background:#ddd8ef}
+.s-bar.w6{width:60%}.s-bar.w4{width:40%}.s-bar.w8{width:80%}
+.s-hero{flex:0 0 26%;border-radius:5px;background:linear-gradient(135deg,#7035f6,#d929ee)}
+.s-btn{height:9%;border-radius:4px;background:#5730f5;margin-top:auto}
+.s-row{display:flex;gap:6%;flex:0 0 18%}.s-row i{flex:1;border-radius:4px;background:#e7e3f5}
+.s-field{height:9%;border-radius:3px;border:1.5px solid #d6d0ea;background:#fff}
+.substate{position:absolute;width:11%;transform:translate(-50%,-50%);border:1.5px dashed #5d5487;border-radius:8px;padding:6px;background:rgba(21,16,39,.9);box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}
+.substate .lbl{font:500 10px/1.2 Inter;color:var(--muted);margin-bottom:5px}
+.substate .mini{aspect-ratio:4/2.4;border-radius:4px;background:#f6f4fc;display:grid;place-items:center}
+.substate .mini i{width:60%;height:55%;border-radius:3px;background:#fff;box-shadow:0 2px 8px rgba(48,7,173,.3);border-top:3px solid var(--pink)}
+.note{position:absolute;width:17%;transform:translate(-50%,-50%) rotate(-2deg);background:#2a1f12;border:1px solid rgba(255,172,53,.45);border-radius:8px;padding:8px 10px;font-size:10.5px;line-height:1.35;color:#ffd9a3}
+.note b{display:block;font:600 9px var(--mono);letter-spacing:.1em;color:var(--amber);margin-bottom:4px}
+.pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 4px;background:var(--pink);transform:translate(-50%,-100%) rotate(-45deg);box-shadow:0 6px 16px rgba(255,92,136,.6);display:grid;place-items:center;animation:pop 3s ease-in-out infinite}
+.pin span{transform:rotate(45deg);font:700 11px Inter;color:#fff}
+@keyframes pop{0%,100%{transform:translate(-50%,-100%) rotate(-45deg) scale(1)}50%{transform:translate(-50%,-110%) rotate(-45deg) scale(1.08)}}
+.panel{border-left:1px solid var(--line);padding:16px;font-size:12px;display:flex;flex-direction:column;gap:14px;background:#130e24}
+.panel h4{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.panel .row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.panel .row b{color:var(--text);font-weight:500}
+.tag{font:500 10px var(--mono);padding:3px 7px;border-radius:5px}
+.tag.p{background:rgba(87,48,245,.25);color:#b3a3ff}.tag.s{background:rgba(255,255,255,.08);color:var(--muted)}.tag.l{background:rgba(255,92,136,.18);color:#ff9bb6}
+.share-card{border:1px solid var(--line-2);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.03)}
+.qr{width:46px;height:46px;border-radius:6px;background:#fff;padding:5px;flex:none}
+.share-card code{font:500 10.5px var(--mono);color:var(--text);word-break:break-all}
+.share-card small{display:block;color:#4be08a;font-size:10.5px;margin-top:3px}
+.share-card small::before{content:"● ";}
+
+/* Stack strip */
+.strip{padding:70px 0 30px;text-align:center}
+.strip p{font-size:13px;color:var(--dim);margin-bottom:22px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.strip ul{list-style:none;display:flex;justify-content:center;gap:14px 44px;flex-wrap:wrap;color:var(--muted);font:600 18px var(--display);letter-spacing:-.01em}
+.strip li{display:flex;align-items:center;gap:10px;opacity:.85}
+.strip li i{width:8px;height:8px;border-radius:50%;background:var(--grad)}
+
+/* Sections */
+section.block{padding:120px 0}
+.sec-head{max-width:760px;margin-bottom:60px}
+.sec-head.center{text-align:center;margin-inline:auto}
+.sec-head.center .lead{margin-inline:auto}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--surface),var(--bg-2));padding:30px;overflow:hidden;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(217,41,238,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::after{opacity:1}
+.card h3{font-size:22px;font-weight:600;margin:16px 0 8px}
+.card p{color:var(--muted);font-size:15px}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line-2)}
+.ic svg{width:20px;height:20px;stroke:url(#g-ic);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-3{grid-column:span 3}.c-2{grid-column:span 2}.c-4{grid-column:span 4}
+.card .visual{margin-top:26px}
+
+/* card visuals */
+.v-present{display:flex;gap:10px;align-items:center}
+.v-present .chip{font-size:12px;padding:7px 12px;border-radius:8px;border:1px solid var(--line-2);color:var(--muted);background:rgba(255,255,255,.03)}
+.v-present .chip.on{border-color:var(--magenta);color:var(--text);background:rgba(217,41,238,.12)}
+.v-present .arrow{color:var(--dim)}
+.v-cases{display:flex;flex-wrap:wrap;gap:8px}
+.v-cases span{font:500 12px var(--mono);padding:6px 10px;border-radius:7px;background:rgba(255,255,255,.05);color:var(--muted)}
+.v-cases span.e{background:rgba(255,92,136,.15);color:#ff9bb6}.v-cases span.ld{background:rgba(87,48,245,.22);color:#b3a3ff}.v-cases span.em{background:rgba(255,172,53,.14);color:#ffc777}
+.v-steps{display:flex;align-items:center;gap:0;font:500 12px var(--mono);color:var(--muted)}
+.v-steps .st{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:7px;background:rgba(255,255,255,.05)}
+.v-steps .st b{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#140b2b;font-size:10px}
+.v-steps .ln{flex:1;min-width:14px;height:2px;background:repeating-linear-gradient(90deg,var(--line-2) 0 5px,transparent 5px 9px)}
+.v-feedback{position:relative;height:130px;border-radius:12px;background:#f6f4fc;padding:16px;display:flex;flex-direction:column;gap:10px}
+.v-feedback .pin{position:absolute;animation:none}
+.bubble{position:absolute;left:52%;top:20%;background:#1c1634;color:var(--text);font-size:12px;border-radius:10px;padding:9px 11px;width:190px;box-shadow:0 14px 30px -8px rgba(20,11,43,.6)}
+.bubble small{display:block;color:var(--dim);font-size:10.5px;margin-bottom:2px}
+
+/* Split sections */
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+.split.rev{grid-template-columns:1.15fr 1fr}
+.split.rev .split-copy{order:2}
+.checks{list-style:none;display:grid;gap:14px;margin-top:30px}
+.checks li{display:flex;gap:12px;color:var(--muted)}
+.checks li b{color:var(--text);font-weight:600}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:var(--grad) center/12px no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='6'/%3E%3C/svg%3E")}
+.checks li{position:relative}
+.checks li::after{content:"";position:absolute;left:6px;top:7px;width:8px;height:5px;border-left:2px solid #140b2b;border-bottom:2px solid #140b2b;transform:rotate(-45deg)}
+
+.panel-card{border:1px solid var(--line-2);border-radius:20px;background:linear-gradient(180deg,#17112b,#100b1f);padding:24px;box-shadow:0 40px 100px -40px rgba(87,48,245,.5)}
+.pc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.pc-head h4{font:600 15px var(--display)}
+.pc-head span{font:500 11px var(--mono);color:var(--dim)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.02)}
+.kpi small{display:block;font-size:11px;color:var(--dim);margin-bottom:4px}
+.kpi b{font:700 22px var(--display);letter-spacing:-.02em}
+.kpi i{font:500 10.5px var(--mono);font-style:normal;color:#4be08a;margin-left:4px}
+.heat-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.heat{position:relative;border-radius:12px;background:#f6f4fc;aspect-ratio:4/3.3;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:8px}
+.heat .blob{position:absolute;border-radius:50%;filter:blur(10px);mix-blend-mode:multiply}
+.heat .s-bar{height:8px}
+.heat .cap{position:absolute;left:8px;bottom:8px;right:8px;font:500 10px var(--mono);color:#3a2f63;background:rgba(255,255,255,.85);border-radius:6px;padding:5px 7px}
+.replay{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:12px}
+.replay .who{display:flex;align-items:center;gap:8px}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--grad-cool);display:grid;place-items:center;font:600 11px Inter}
+.wave{display:flex;align-items:center;gap:2px;height:30px}
+.wave i{flex:1;border-radius:2px;background:linear-gradient(var(--magenta),var(--violet));animation:wv 1.2s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.timeline{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.08)}
+.timeline::before{content:"";position:absolute;inset:0 38% 0 0;border-radius:3px;background:var(--grad)}
+.timeline .ev{position:absolute;top:-3px;width:2px;height:12px;background:#fff;opacity:.5}
+.seq{display:flex;gap:4px}.seq i{flex:1;height:22px;border-radius:5px;background:rgba(255,255,255,.06);display:grid;place-items:center;font:500 10px var(--mono);font-style:normal;color:var(--dim)}
+.seq i.on{background:var(--violet);color:#fff}
+
+/* synthetic */
+.personas{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.persona{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px;font-size:12.5px}
+.persona small{display:block;color:var(--dim);font-size:11px}
+.funnel{display:grid;gap:8px;margin-bottom:18px}
+.f-row{display:grid;grid-template-columns:92px 1fr 44px;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.f-bar{height:22px;border-radius:6px;background:rgba(255,255,255,.05);overflow:hidden}
+.f-bar i{display:block;height:100%;border-radius:6px;background:var(--grad);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .f-bar i{transform:scaleX(var(--v))}
+.f-row b{color:var(--text);text-align:right;font:600 12px var(--mono)}
+.insights{display:grid;gap:8px}
+.insight{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.insight b{color:var(--text);font-weight:500}
+.sev{flex:none;font:600 10px var(--mono);padding:3px 7px;border-radius:5px;margin-top:1px}
+.sev.h{background:rgba(255,92,136,.18);color:#ff9bb6}.sev.m{background:rgba(255,172,53,.16);color:#ffc777}.sev.lo{background:rgba(87,48,245,.25);color:#b3a3ff}
+.frameworks{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.frameworks span{font:500 12px var(--mono);padding:7px 11px;border-radius:8px;border:1px solid var(--line-2);color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--bg-2);position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font:500 13px var(--mono);color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.step h3{font-size:22px;font-weight:600;margin:14px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+.step code{font:500 13px var(--mono);color:var(--text);background:rgba(255,255,255,.06);padding:2px 6px;border-radius:5px}
+
+/* mac */
+.mac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mini-card{border:1px solid var(--line);border-radius:16px;padding:24px;background:rgba(255,255,255,.02)}
+.mini-card h3{font-size:17px;font-weight:600;margin:14px 0 6px;letter-spacing:-.01em}
+.mini-card p{color:var(--muted);font-size:14px}
+kbd{font:500 12px var(--mono);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--text)}
+
+/* claude */
+.claude{border:1px solid var(--line-2);border-radius:24px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;background:radial-gradient(60% 80% at 100% 0%,rgba(255,92,136,.14),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(87,48,245,.2),transparent 60%),var(--bg-2)}
+.claude h2{font-size:clamp(30px,3.6vw,44px)}
+.term{border-radius:14px;background:#0a0714;border:1px solid var(--line-2);font:13px/1.7 var(--mono);padding:20px;color:var(--muted);overflow:auto}
+.term .p{color:var(--pink)}.term .c{color:var(--text)}.term .ok{color:#4be08a}.term .d{color:var(--dim)}
+
+/* CTA */
+.cta{text-align:center;padding:140px 0 120px;position:relative;isolation:isolate;overflow:hidden}
+.cta::before{content:"";position:absolute;left:50%;top:55%;width:900px;height:500px;transform:translate(-50%,-50%);background:var(--grad);filter:blur(140px);opacity:.25;z-index:-1;border-radius:50%}
+.cta img{width:120px;height:120px;margin:0 auto 30px;filter:drop-shadow(0 24px 60px rgba(160,9,244,.5))}
+.cta h2{font-size:clamp(40px,6vw,76px);font-weight:800;max-width:900px;margin:0 auto 20px}
+.cta .lead{margin:0 auto 36px}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .brand{font-size:15px;color:var(--muted)}footer .brand img{width:22px;height:22px}
+footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.f-bar i{transform:scaleX(var(--v))}}
+
+/* responsive */
+
+/* Nuevo en 0.3.0 */
+.new{padding:90px 0 0}
+.new-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.new .card{padding:34px}
+.badge-new{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#140b2b;background:var(--grad);padding:6px 9px;border-radius:999px}
+.tabs-mock{margin-top:26px;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#0e0a1c}
+.tabs-bar{display:flex;align-items:flex-end;gap:2px;height:40px;padding:0 8px;background:#130e24;border-bottom:1px solid var(--line)}
+.tabs-bar .home{width:32px;height:30px;display:grid;place-items:center;color:var(--muted);margin-right:4px}
+.tabs-bar .home svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab{display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:8px 8px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tab.on{background:#0e0a1c;color:var(--text);border:1px solid var(--line);border-bottom:0}
+.tab i{flex:none;width:7px;height:7px;border-radius:50%;background:#4be08a;box-shadow:0 0 8px #4be08a}
+.tab i.sh{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.tabs-body{height:96px;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px;display:flex;align-items:center;justify-content:center;gap:28px}
+.tabs-body span{width:54px;height:66px;border-radius:6px;background:#f6f4fc;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.tabs-body span:nth-child(2){outline:2px solid var(--magenta);outline-offset:2px}
+.tabs-legend{display:flex;gap:16px;font-size:12px;color:var(--dim);padding:10px 12px;border-top:1px solid var(--line)}
+.tabs-legend span{display:flex;align-items:center;gap:6px}.tabs-legend i{width:7px;height:7px;border-radius:50%;background:#4be08a}.tabs-legend i.sh{background:var(--pink)}
+.help-mock{margin-top:26px;border:1px solid var(--line-2);border-radius:12px;background:#0e0a1c;display:grid;grid-template-columns:150px 1fr;overflow:hidden;min-height:176px}
+.help-nav{border-right:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.help-search{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line-2);border-radius:7px;padding:5px 8px;margin-bottom:6px;color:var(--dim)}
+.help-nav a{padding:5px 8px;border-radius:6px}.help-nav a.on{background:rgba(217,41,238,.14);color:var(--text)}
+.help-page{padding:16px 18px;font-size:12.5px;color:var(--muted)}
+.help-page h5{font:600 15px var(--display);color:var(--text);margin-bottom:6px}
+.help-page .ln{height:7px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:9px}
+.help-page .offline{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:500 11px var(--mono);color:#4be08a}
+@media (max-width:1000px){.new-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.help-mock{grid-template-columns:1fr}.help-nav{border-right:0;border-bottom:1px solid var(--line)}.tab:nth-of-type(4){display:none}}
+@media (max-width:1000px){
+  .nav-links{display:none}
+  .win-body{grid-template-columns:1fr}.panel{display:none}
+  .c-3,.c-2,.c-4{grid-column:span 6}
+  .split,.split.rev{grid-template-columns:1fr;gap:44px}.split.rev .split-copy{order:0}
+  .steps{grid-template-columns:1fr}
+  .mac-grid{grid-template-columns:1fr 1fr}
+  .claude{grid-template-columns:1fr;padding:32px}
+}
+@media (max-width:640px){
+  .hero{padding-top:120px}
+  .win-bar .seg,.win-bar .present{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .heat-wrap{grid-template-columns:1fr}
+  .mac-grid{grid-template-columns:1fr}
+  section.block{padding:80px 0}
+  .note{display:none}
+  .v-steps{flex-wrap:wrap;gap:8px}.v-steps .ln{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="g-ic" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d929ee"/><stop offset=".55" stop-color="#ff5c88"/><stop offset="1" stop-color="#ffac35"/></linearGradient>
+  <linearGradient id="g-wire" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7035f6"/><stop offset=".5" stop-color="#d929ee"/><stop offset="1" stop-color="#ff5c88"/></linearGradient>
+</defs></svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="brand"><img src="assets/ProtoLab-isotipo.svg" alt="">ProtoLab</a>
+    <nav class="nav-links">
+      <a href="#novedades">Novedades</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#pruebas">Pruebas de usabilidad</a>
+      <a href="#sinteticas">Usuarios sintéticos</a>
+      <a href="#como">Cómo funciona</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/cperalta85/protolab-releases/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.61 2.79-.41 6.91 1.15 9.17.77 1.1 1.68 2.34 2.87 2.3 1.16-.05 1.59-.74 2.99-.74 1.39 0 1.79.74 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.45-3.69zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.29z"/></svg>
+      Descargar
+    </a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div><div class="hero-grid"></div>
+  <div class="wrap">
+    <img class="hero-mark" src="assets/ProtoLab-isotipo.svg" alt="Isotipo de ProtoLab">
+    <a class="pill" href="#novedades"><b>Nuevo · v0.3.0</b> Pestañas de prototipos y Ayuda integrada →</a>
+    <h1>Del prototipo a la <span class="grad-text">evidencia</span>, sin abrir la terminal.</h1>
+    <p class="lead">ProtoLab convierte tus prototipos React + Vite o HTML en un mapa navegable. Preséntalos, compártelos con un link y ponlos a prueba con personas reales y usuarios sintéticos, todo desde una sola app.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://github.com/cperalta85/protolab-releases/releases/latest">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.61 2.79-.41 6.91 1.15 9.17.77 1.1 1.68 2.34 2.87 2.3 1.16-.05 1.59-.74 2.99-.74 1.39 0 1.79.74 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.45-3.69zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.29z"/></svg>
+        Descargar para Mac
+      </a>
+      <a class="btn btn-ghost" href="#funciones">Ver funciones
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
+    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Versión 0.3.0</a> · macOS 13 o posterior · Apple silicon e Intel · Requiere Node.js</p>
+
+    <!-- App mock -->
+    <div class="stage reveal">
+      <div class="window" role="img" aria-label="Vista del mapa de prototipo de ProtoLab con vistas conectadas, un estado modal, una nota y un comentario">
+        <div class="win-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="win-title">Seller Center <small>· localhost:5173</small></div>
+          <div class="seg"><span>Nodos</span><span class="on">Vistas</span></div>
+          <span class="win-btn present">▶ Presentar</span>
+          <span class="win-btn share">Compartir</span>
+        </div>
+        <div class="win-body">
+          <div class="canvas">
+            <svg class="wires" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+              <path class="wire flow" stroke="url(#g-wire)" d="M178 285 C 250 285, 250 165, 322 165"/>
+              <path class="wire flow" stroke="url(#g-wire)" d="M178 285 C 250 285, 250 422, 322 422"/>
+              <path class="wire flow" stroke="url(#g-wire)" d="M478 165 C 560 165, 560 255, 642 255"/>
+              <path class="wire flow" stroke="url(#g-wire)" d="M478 422 C 560 422, 560 255, 642 255"/>
+              <path class="wire flow" stroke="url(#g-wire)" d="M798 255 C 840 255, 830 125, 900 125"/>
+              <path class="wire sub" d="M730 340 C 730 400, 770 440, 805 455"/>
+            </svg>
+            <div class="node" style="left:10%;top:50%"><div class="lbl">Inicio de sesión <em>/login</em></div>
+              <div class="screen"><div class="s-bar w4"></div><div class="s-hero" style="flex-basis:18%"></div><div class="s-field"></div><div class="s-field"></div><div class="s-btn"></div></div></div>
+            <div class="node" style="left:40%;top:28%"><div class="lbl">Home <em>/</em></div>
+              <div class="screen"><div class="s-bar w6"></div><div class="s-hero"></div><div class="s-row"><i></i><i></i></div><div class="s-bar w8"></div><div class="s-bar w4"></div></div></div>
+            <div class="node" style="left:40%;top:74%"><div class="lbl">Onboarding <em>/bienvenida</em></div>
+              <div class="screen"><div class="s-hero" style="flex-basis:34%;background:linear-gradient(135deg,#ff5c88,#ffac35)"></div><div class="s-bar w8"></div><div class="s-bar w6"></div><div class="s-btn"></div></div></div>
+            <div class="node active" style="left:72%;top:44.6%"><div class="lbl">Productos <em>/productos</em></div>
+              <div class="screen"><div class="s-bar w6"></div><div class="s-row"><i></i><i></i><i></i></div><div class="s-row"><i></i><i></i><i></i></div><div class="s-row"><i></i><i></i><i></i></div><div class="s-btn"></div></div></div>
+            <div class="substate" style="left:84%;top:84%"><div class="lbl">Productos › Nuevo producto</div><div class="mini"><i></i></div></div>
+            <div class="node" style="left:94.5%;top:22%;width:8.5%"><div class="lbl">Detalle</div>
+              <div class="screen"><div class="s-hero"></div><div class="s-bar w8"></div><div class="s-btn"></div></div></div>
+            <div class="note" style="left:20%;top:13%"><b>DISEÑO</b>Validar el copy del onboarding con el equipo de producto.</div>
+            <div class="pin" style="left:77%;top:38%"><span>3</span></div>
+          </div>
+          <aside class="panel">
+            <div>
+              <h4>Interacciones</h4>
+              <div class="row"><b>Crear producto</b><span class="tag p">primario</span></div>
+              <div class="row"><b>Ver detalle</b><span class="tag s">secundario</span></div>
+              <div class="row"><b>Volver al inicio</b><span class="tag l">enlace</span></div>
+            </div>
+            <div>
+              <h4>Casuísticas</h4>
+              <div class="row">Sin productos <span class="tag s">empty</span></div>
+              <div class="row">Error al guardar <span class="tag l">error</span></div>
+            </div>
+            <div>
+              <h4>Compartir</h4>
+              <div class="share-card">
+                <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#140b2b" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM9 3h1v3H9zM8 8h3v2H8zM12 8h2v1h-2zM15 8h2v2h-2zM18 9h3v1h-3zM0 8h2v1H0zM3 9h3v2H3zM8 11h1v3H8zM10 12h3v1h-3zM14 11h2v3h-2zM17 12h4v2h-4zM9 15h2v2H9zM12 14h1v4h-1zM14 16h3v1h-3zM18 15h1v3h-1zM8 18h3v3H8zM13 19h3v2h-3zM17 19h4v2h-4z"/></svg>
+                <div><code>seller-center.trycloudflare.com</code><small>Link público activo</small></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <p>Trabaja con lo que ya usas</p>
+    <ul><li><i></i>React + Vite</li><li><i></i>HTML estático</li><li><i></i>React Router</li><li><i></i>Cloudflare Tunnel</li><li><i></i>Claude</li><li><i></i>VS Code · Cursor · Zed</li></ul>
+  </div>
+</div>
+
+<!-- NUEVO EN 0.3.0 -->
+<section class="new" id="novedades">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nuevo en 0.3.0</span>
+      <h2>Más prototipos a la vez.<br>Todas las respuestas a mano.</h2>
+    </div>
+    <div class="new-grid">
+      <article class="card reveal">
+        <span class="badge-new">Nuevo</span>
+        <h3>Pestañas de prototipos</h3>
+        <p>Abre varios prototipos a la vez, cada uno en su pestaña, como en Figma. Sus servidores siguen encendidos y compartidos mientras saltas de uno a otro, y la casita te devuelve al Inicio.</p>
+        <div class="tabs-mock" aria-hidden="true">
+          <div class="tabs-bar">
+            <span class="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
+            <span class="tab on"><i class="sh"></i>Seller Center</span>
+            <span class="tab"><i></i>Checkout v3</span>
+            <span class="tab"><i></i>Onboarding</span>
+            <span class="tab"><i></i>App móvil</span>
+          </div>
+          <div class="tabs-body"><span></span><span></span><span></span></div>
+          <div class="tabs-legend"><span><i></i>Servidor encendido</span><span><i class="sh"></i>Compartido por link</span></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <span class="badge-new">Nuevo</span>
+        <h3>Ayuda de ProtoLab integrada</h3>
+        <p>Una guía completa de todas las funciones, dentro de la app y sin conexión. Ábrela desde el menú Ayuda o con <kbd>⌘?</kbd>.</p>
+        <div class="help-mock" aria-hidden="true">
+          <div class="help-nav">
+            <span class="help-search">Buscar <kbd>⌘?</kbd></span>
+            <a>Primeros pasos</a><a class="on">Mapa del flujo</a><a>Compartir</a><a>Pruebas de usabilidad</a>
+          </div>
+          <div class="help-page">
+            <h5>Mapa del flujo</h5>
+            Tus vistas reales en un lienzo, con sus conexiones y notas.
+            <div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div>
+            <span class="offline">● Disponible sin conexión</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="block" id="funciones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Funciones</span>
+      <h2>Todo el ciclo del prototipo,<br>en un mismo lugar.</h2>
+      <p class="lead">Importa tu proyecto y ProtoLab lee el código, sin modificarlo, para armar el mapa de vistas y conexiones. Desde ahí, todo lo demás está a un clic.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card c-4 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="7" rx="1.5"/><rect x="15" y="13" width="6" height="7" rx="1.5"/><path d="M9 7.5c4 0 2 9 6 9"/></svg></div>
+        <h3>Mapa de prototipo</h3>
+        <p>Tus vistas reales en un lienzo, conectadas con cables tipo «noodle». Detecta rutas, enlaces, <code style="font-family:var(--mono);font-size:13px">navigate()</code>, pestañas, modales y menús como estados de segundo nivel. Arrastra una interacción a otra vista y la navegación del prototipo cambia.</p>
+        <div class="visual v-steps"><span class="st"><b>1</b>Login</span><span class="ln"></span><span class="st"><b>2</b>Home</span><span class="ln"></span><span class="st"><b>3</b>Menú › Órdenes</span><span class="ln"></span><span class="st"><b>4</b>Devoluciones</span></div>
+      </article>
+      <article class="card c-2 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></svg></div>
+        <h3>Presentar</h3>
+        <p>Recorre el prototipo como en un modo presentación y cambia de casuística en vivo.</p>
+        <div class="visual v-present"><span class="chip">Home</span><span class="arrow">→</span><span class="chip on">Productos › Modal</span></div>
+      </article>
+
+      <article class="card c-2 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></div>
+        <h3>Compartir con un link</h3>
+        <p>Túnel público con Cloudflare, código QR y links directos a una vista o casuística. Sin desplegar nada.</p>
+      </article>
+      <article class="card c-2 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Casuísticas</h3>
+        <p>Errores, estados vacíos, cargas y casos borde por vista. Graba recorridos completos y revívelos paso a paso.</p>
+        <div class="visual v-cases"><span>default</span><span class="ld">loading</span><span class="em">empty</span><span class="e">error</span><span>edge</span></div>
+      </article>
+      <article class="card c-2 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg></div>
+        <h3>Notas en el mapa</h3>
+        <p>Cards explicativas conectadas a una o más vistas, clasificadas por Diseño, Casuísticas, Desarrollo o Error.</p>
+      </article>
+
+      <article class="card c-3 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></div>
+        <h3>Feedback con pines</h3>
+        <p>Quien abre tu link deja un pin con su comentario justo donde lo vio. Cada pin se ancla al elemento, así se mantiene en su lugar con cualquier tamaño de pantalla.</p>
+        <div class="visual v-feedback">
+          <div class="s-bar w6" style="height:10px"></div><div class="s-row" style="flex:0 0 46px"><i></i><i></i><i></i></div><div class="s-bar w8" style="height:10px"></div>
+          <div class="pin" style="left:38%;top:58%"><span>2</span></div>
+          <div class="bubble"><small>Camila · hace 2 min</small>No encuentro dónde filtrar por estado del pedido.</div>
+        </div>
+      </article>
+      <article class="card c-3 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+        <h3>Directo al código</h3>
+        <p>Cada vista e interacción enlaza a su archivo y línea exacta en tu editor. Si el código cambia fuera de ProtoLab, el mapa te avisa qué archivos cambiaron y lo vuelve a analizar.</p>
+        <div class="visual term" style="padding:14px 16px;font-size:12px">
+          <div><span class="d">src/views/</span><span class="c">Products.jsx</span><span class="d">:42</span></div>
+          <div><span class="p">&lt;Button</span> onClick={() =&gt; navigate(<span class="ok">'/productos/nuevo'</span>)}<span class="p">&gt;</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- USABILITY -->
+<section class="block" id="pruebas" style="padding-top:40px">
+  <div class="wrap split">
+    <div class="split-copy reveal">
+      <span class="eyebrow">Pruebas moderadas</span>
+      <h2>Mira exactamente cómo usan tu prototipo.</h2>
+      <p class="lead">Arma una prueba con portada y tareas, comparte el link y deja que los participantes la completen. ProtoLab registra cada movimiento y lo convierte en métricas accionables.</p>
+      <ul class="checks">
+        <li><span><b>Reproducción fiel</b> de cada intento: puntero, clics, scroll y lo escrito, en tiempo real.</span></li>
+        <li><span><b>Mapas de calor por estado</b> de cada vista: el calor se dibuja sobre la pantalla tal como se veía.</span></li>
+        <li><span><b>Pensar en voz alta</b> con audio sincronizado, y tareas presentadas en texto o video grabado desde la app.</span></li>
+        <li><span><b>Reporte exportable</b> con indicadores, comentarios, voz y mapas de calor, listo para compartir.</span></li>
+      </ul>
+    </div>
+    <div class="panel-card reveal">
+      <div class="pc-head"><h4>Tarea 2 · Crear un producto</h4><span>12 participantes</span></div>
+      <div class="kpis">
+        <div class="kpi"><small>Éxito</small><b>83%</b><i>▲ 12</i></div>
+        <div class="kpi"><small>Tiempo (mediana)</small><b>48s</b></div>
+        <div class="kpi"><small>Lostness</small><b>0.21</b></div>
+        <div class="kpi"><small>SEQ</small><b>5.8</b></div>
+      </div>
+      <div class="heat-wrap">
+        <div class="heat">
+          <div class="s-bar w6"></div><div class="s-row" style="flex:0 0 22%"><i></i><i></i><i></i></div><div class="s-row" style="flex:0 0 22%"><i></i><i></i><i></i></div><div class="s-btn" style="height:12%;margin-top:6%;width:45%"></div>
+          <span class="blob" style="left:8%;top:58%;width:90px;height:70px;background:radial-gradient(#ff2d55,#ffac35 45%,transparent 70%)"></span>
+          <span class="blob" style="left:52%;top:22%;width:70px;height:56px;background:radial-gradient(#ffac35,#d929ee 50%,transparent 72%);opacity:.8"></span>
+          <span class="blob" style="left:20%;top:10%;width:50px;height:40px;background:radial-gradient(#7035f6,transparent 70%);opacity:.7"></span>
+          <span class="cap">Productos · con «Filtros» abierto</span>
+        </div>
+        <div class="replay">
+          <div class="who"><span class="avatar">MR</span><div>Martina R.<br><small style="color:var(--dim)">Intento 1 · completado</small></div></div>
+          <div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:80%;animation-delay:.1s"></i><i style="height:55%;animation-delay:.2s"></i><i style="height:95%;animation-delay:.3s"></i><i style="height:35%;animation-delay:.4s"></i><i style="height:70%;animation-delay:.5s"></i><i style="height:50%;animation-delay:.6s"></i><i style="height:85%;animation-delay:.7s"></i><i style="height:30%;animation-delay:.8s"></i><i style="height:65%;animation-delay:.9s"></i><i style="height:45%;animation-delay:1s"></i><i style="height:75%;animation-delay:1.1s"></i></div>
+          <div class="timeline"><span class="ev" style="left:12%"></span><span class="ev" style="left:30%"></span><span class="ev" style="left:47%"></span><span class="ev" style="left:71%"></span></div>
+          <div><small style="color:var(--dim);font-size:11px">Facilidad (SEQ)</small><div class="seq" style="margin-top:6px"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="on">6</i><i>7</i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYNTHETIC -->
+<section class="block" id="sinteticas">
+  <div class="wrap split rev">
+    <div class="split-copy reveal">
+      <span class="eyebrow">Pruebas sintéticas</span>
+      <h2>Encuentra fricciones antes de llamar a nadie.</h2>
+      <p class="lead">Usuarios sintéticos con perfiles propios recorren tus flujos. ProtoLab audita el DOM real de cada vista y entrega embudo, tiempo estimado, un think-aloud por perfil e insights priorizados por severidad.</p>
+      <div class="frameworks"><span>Heurísticas de Nielsen</span><span>WCAG 2.2</span><span>Ley de Hick</span><span>Carga cognitiva</span><span>Legibilidad Fernández-Huerta</span></div>
+      <ul class="checks">
+        <li><span><b>Perfiles a tu medida</b>: edad, velocidad de lectura, paciencia, lector de pantalla y más.</span></li>
+        <li><span><b>Narrativa con Claude</b> opcional, con tu cuenta vía MCP o con la API.</span></li>
+      </ul>
+    </div>
+    <div class="panel-card reveal" id="funnelCard">
+      <div class="pc-head"><h4>Flujo · Checkout</h4><span>7 perfiles</span></div>
+      <div class="personas">
+        <div class="persona"><span class="avatar">AL</span><div>Ana, 67<small>Lectura pausada</small></div></div>
+        <div class="persona"><span class="avatar" style="background:var(--grad)">JP</span><div>Joaquín, 29<small>Poca paciencia</small></div></div>
+        <div class="persona"><span class="avatar" style="background:linear-gradient(135deg,#ff5c88,#ffac35)">SV</span><div>Sofía, 41<small>Lector de pantalla</small></div></div>
+      </div>
+      <div class="funnel">
+        <div class="f-row">Carrito<div class="f-bar"><i style="--v:1"></i></div><b>100%</b></div>
+        <div class="f-row">Envío<div class="f-bar"><i style="--v:.86"></i></div><b>86%</b></div>
+        <div class="f-row">Pago<div class="f-bar"><i style="--v:.57"></i></div><b>57%</b></div>
+        <div class="f-row">Confirmación<div class="f-bar"><i style="--v:.43"></i></div><b>43%</b></div>
+      </div>
+      <div class="insights">
+        <div class="insight"><span class="sev h">ALTA</span><span><b>Pago:</b> el campo de tarjeta no tiene etiqueta accesible (WCAG 1.3.1).</span></div>
+        <div class="insight"><span class="sev m">MEDIA</span><span><b>Envío:</b> 9 opciones en un solo selector aumentan el tiempo de decisión.</span></div>
+        <div class="insight"><span class="sev lo">BAJA</span><span><b>Carrito:</b> el texto de ayuda es difícil de leer para perfiles de lectura pausada.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="block" id="como">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>De carpeta a prueba en minutos.</h2>
+      <p class="lead">Sin terminal, sin configuración y sin tocar tus archivos.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Importa tu prototipo</h3><p>Elige la carpeta de un proyecto React + Vite o un sitio HTML. Vincúlalo o crea una copia independiente. También puedes abrir un paquete <code>.protolab</code>.</p></div>
+      <div class="step reveal"><h3>ProtoLab lo entiende</h3><p>Lee rutas, enlaces y estados, arma el mapa y levanta el servidor por ti. El análisis se guarda aparte: tu código queda intacto.</p></div>
+      <div class="step reveal"><h3>Presenta, comparte y prueba</h3><p>Genera un link público, recibe feedback con pines, corre pruebas moderadas o sintéticas y exporta el reporte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAC -->
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Hecha para Mac</span>
+      <h2>Se siente como una app nativa,<br>porque lo es.</h2>
+    </div>
+    <div class="mac-grid">
+      <div class="mini-card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div><h3>Menús y atajos</h3><p>Ajustes <kbd>⌘,</kbd>, abrir paquete <kbd>⌘O</kbd>, importar <kbd>⇧⌘O</kbd>, exportar <kbd>⌘E</kbd> y Ayuda <kbd>⌘?</kbd>.</p></div>
+      <div class="mini-card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><h3>Se actualiza sola</h3><p>Revisa nuevas versiones, te muestra las novedades e instala con un clic.</p></div>
+      <div class="mini-card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Todo en local</h3><p>Tus prototipos viven en tu equipo. Solo se publican cuando tú decides compartirlos.</p></div>
+      <div class="mini-card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg></div><h3>Paquetes .protolab</h3><p>Exporta código, mapa, casuísticas, feedback y versiones en un solo archivo portable.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLAUDE -->
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="claude reveal">
+      <div>
+        <span class="eyebrow">Integración con Claude</span>
+        <h2>Tu análisis cualitativo, escrito por Claude.</h2>
+        <p class="lead">Conecta el servidor MCP de ProtoLab con Claude Code o Claude Desktop desde Ajustes. Claude lee la simulación pendiente, redacta la narrativa y los hallazgos, y el análisis aparece solo en la app.</p>
+      </div>
+      <div class="term" aria-label="Ejemplo de uso con Claude">
+        <div><span class="p">›</span> <span class="c">Analiza la simulación pendiente de ProtoLab</span></div>
+        <div class="d">⏺ protolab_listar_simulaciones</div>
+        <div class="d">⏺ protolab_obtener_simulacion <span class="c">checkout-v3</span></div>
+        <div class="d">  7 perfiles · 4 pantallas · 12 insights</div>
+        <div class="d">⏺ protolab_guardar_analisis</div>
+        <div><span class="ok">✓</span> <span class="c">Análisis guardado. Ya puedes verlo en ProtoLab.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="descargar">
+  <div class="wrap reveal">
+    <img src="assets/ProtoLab-icon.svg" alt="Icono de la app ProtoLab">
+    <h2>Deja de explicar tu prototipo. <span class="grad-text">Muéstralo.</span></h2>
+    <p class="lead">Descarga ProtoLab, arrástrala a Aplicaciones e importa tu primer prototipo.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://github.com/cperalta85/protolab-releases/releases/latest">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.61 2.79-.41 6.91 1.15 9.17.77 1.1 1.68 2.34 2.87 2.3 1.16-.05 1.59-.74 2.99-.74 1.39 0 1.79.74 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.45-3.69zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.29z"/></svg>
+        Descargar para Mac
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/cperalta85/protolab-releases/releases">Notas de versión</a>
+    </div>
+    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Versión 0.3.0</a> · macOS 13+ · Apple silicon e Intel</p>
+    <p class="hero-meta" style="margin-top:6px">La primera vez, permite la app en Ajustes del Sistema › Privacidad y seguridad › «Abrir igualmente».</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#" class="brand"><img src="assets/ProtoLab-isotipo.svg" alt="">ProtoLab</a>
+    <nav><a href="#funciones">Funciones</a><a href="#pruebas">Pruebas</a><a href="https://github.com/cperalta85/protolab-releases/releases">Versiones</a></nav>
+    <span>© 2026 ProtoLab</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (el.closest('.bento,.steps,.mac-grid') ? (i % 3) * 80 : 0) + 'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+</script>
+</body>
+</html>
