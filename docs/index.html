@@ -294,7 +294,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
 @media (max-width:640px){.help-mock{grid-template-columns:1fr}.help-nav{border-right:0;border-bottom:1px solid var(--line)}.tab:nth-of-type(4){display:none}}
 
 [id]{scroll-margin-top:90px}
-/* Nuevo en 0.4.0 (pruebas) */
+/* Tarjetas de novedades y de pruebas */
 .new4{margin-top:80px}
 .new4-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
 .new4-head h3{font:600 26px/1.15 var(--display);letter-spacing:-.02em}
@@ -373,7 +373,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
   <div class="hero-glow"></div><div class="hero-grid"></div>
   <div class="wrap">
     <img class="hero-mark" src="assets/ProtoLab-isotipo.svg" alt="Isotipo de ProtoLab">
-    <a class="pill" href="#novedades"><b>Nuevo · v0.4.0</b> Preguntas abiertas y mapa de calor de scroll →</a>
+    <a class="pill" href="#novedades"><b>Nuevo · v0.5.0</b> Explorar estados, camino feliz y perfiles de negocio →</a>
     <h1>Del prototipo a la <span class="grad-text">evidencia</span>, sin abrir la terminal.</h1>
     <p class="lead">ProtoLab convierte tus prototipos React + Vite o HTML en un mapa navegable. Preséntalos, compártelos con un link y ponlos a prueba con personas reales y usuarios sintéticos, todo desde una sola app.</p>
     <div class="hero-ctas">
@@ -385,7 +385,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
       </a>
     </div>
-    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Versión 0.4.0</a> · macOS 13 o posterior · Apple silicon e Intel · Requiere Node.js</p>
+    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Versión 0.5.0</a> · macOS 13 o posterior · Apple silicon e Intel · Requiere Node.js</p>
 
     <!-- App mock -->
     <div class="stage reveal">
@@ -602,11 +602,10 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
     </div>
   </div>
 
-  <div class="wrap new4" id="novedades">
-    <div class="new4-head reveal"><span class="badge-new">Nuevo en 0.4.0</span><h3>Más contexto en cada sesión.</h3></div>
+  <div class="wrap new4">
+    <div class="new4-head reveal"><h3>Más contexto en cada sesión.</h3></div>
     <div class="new4-grid">
       <article class="card reveal">
-        <span class="badge-new">Nuevo</span>
         <h3>Preguntas abiertas</h3>
         <p>Pregunta antes de las tareas, para tener contexto, o al terminar. Cada persona responde por escrito o con el micrófono, y en Resultados ves qué respondió cada una.</p>
         <div class="mock-box" aria-hidden="true">
@@ -617,7 +616,6 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
         </div>
       </article>
       <article class="card reveal">
-        <span class="badge-new">Nuevo</span>
         <h3>Datos del participante</h3>
         <p>Elige qué datos pides a cada participante: rol, empresa, país o los que agregues, cada uno con su interruptor.</p>
         <div class="mock-box" aria-hidden="true">
@@ -629,7 +627,6 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
         </div>
       </article>
       <article class="card reveal">
-        <span class="badge-new">Nuevo</span>
         <h3>Mapa de calor de scroll</h3>
         <p>Descubre hasta dónde bajó cada persona, con el porcentaje de participantes que llegó a cada altura de la página.</p>
         <div class="mock-box scroll-heat" aria-hidden="true">
@@ -654,7 +651,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
       <div class="frameworks"><span>Heurísticas de Nielsen</span><span>WCAG 2.2</span><span>Ley de Hick</span><span>Carga cognitiva</span><span>Legibilidad Fernández-Huerta</span></div>
       <ul class="checks">
         <li><span><b>Perfiles a tu medida</b>: edad, velocidad de lectura, paciencia, lector de pantalla y más.</span></li>
-        <li><span><b>Narrativa con Claude</b> opcional, con tu cuenta vía MCP o con la API.</span></li>
+        <li><span><b>Análisis con tu asistente de IA</b> opcional, por MCP o con la API.</span></li>
       </ul>
     </div>
     <div class="panel-card reveal" id="funnelCard">
@@ -675,6 +672,46 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
         <div class="insight"><span class="sev m">MEDIA</span><span><b>Envío:</b> 9 opciones en un solo selector aumentan el tiempo de decisión.</span></div>
         <div class="insight"><span class="sev lo">BAJA</span><span><b>Carrito:</b> el texto de ayuda es difícil de leer para perfiles de lectura pausada.</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOVEDADES (0.5.0) -->
+<section class="block" id="novedades" style="padding-top:0">
+  <div class="wrap new4" style="margin-top:0">
+    <div class="new4-head reveal"><span class="badge-new">Nuevo en 0.5.0</span><h3>Del flujo real al usuario real.</h3></div>
+    <div class="new4-grid">
+      <article class="card reveal">
+        <h3>Explorar estados</h3>
+        <p>En sitios HTML, ProtoLab pulsa los botones de cada página y agrega al mapa las pantallas que aparecen: modales, pestañas y menús.</p>
+        <div class="mock-box" aria-hidden="true">
+          <div class="q-label">Productos</div>
+          <div class="toggle-row"><b>Filtros abiertos</b><span>Estado</span></div>
+          <div class="toggle-row"><b>Modal «Eliminar»</b><span>Estado</span></div>
+          <div class="toggle-row"><b>Pestaña «Archivados»</b><span>Estado</span></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>Camino feliz</h3>
+        <p>Marca los recorridos ideales, uno por objetivo. Se resaltan en el mapa, te guían al presentar y sirven de recorrido en las pruebas sintéticas.</p>
+        <div class="mock-box" aria-hidden="true">
+          <div class="q-label">Paso 2 de 3</div>
+          <div class="q-text">Registrarse y ver ventas</div>
+          <div class="toggle-row"><b>1 · Registro</b><span>✓</span></div>
+          <div class="toggle-row"><b>2 · Inicio</b><span>Ahora</span></div>
+          <div class="toggle-row"><b>3 · Primeras ventas</b><span></span></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>Perfiles de negocio</h3>
+        <p>Usuarios sintéticos para productos B2B, con su rol, cuánto conocen el rubro y qué tan grave es equivocarse. Créalos con un paso a paso.</p>
+        <div class="mock-box" aria-hidden="true">
+          <div class="q-label">Operadora de catálogo</div>
+          <div class="toggle-row"><b>Conocimiento del rubro</b><span>Experto</span></div>
+          <div class="toggle-row"><b>Volumen</b><span>Alto</span></div>
+          <div class="toggle-row"><b>Viene de usar</b><span>Excel</span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -711,16 +748,16 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
   </div>
 </section>
 
-<!-- CLAUDE -->
+<!-- ASISTENTE (MCP) -->
 <section class="block" style="padding-top:0">
   <div class="wrap">
     <div class="claude reveal">
       <div>
-        <span class="eyebrow">Integración con Claude</span>
-        <h2>Tu análisis cualitativo, escrito por Claude.</h2>
-        <p class="lead">Conecta el servidor MCP de ProtoLab con Claude Code o Claude Desktop desde Ajustes. Claude lee la simulación pendiente, redacta la narrativa y los hallazgos, y el análisis aparece solo en la app.</p>
+        <span class="eyebrow">Integración con tu asistente de IA</span>
+        <h2>Tu análisis cualitativo, escrito por tu asistente.</h2>
+        <p class="lead">Conecta ProtoLab por MCP con Claude, ChatGPT u otra app compatible desde Ajustes. Tu asistente lee la simulación pendiente, redacta la narrativa y los hallazgos, y el análisis aparece solo en la app.</p>
       </div>
-      <div class="term" aria-label="Ejemplo de uso con Claude">
+      <div class="term" aria-label="Ejemplo de uso con un asistente de IA">
         <div><span class="p">›</span> <span class="c">Analiza la simulación pendiente de ProtoLab</span></div>
         <div class="d">⏺ protolab_listar_simulaciones</div>
         <div class="d">⏺ protolab_obtener_simulacion <span class="c">checkout-v3</span></div>
@@ -745,7 +782,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
       </a>
       <a class="btn btn-ghost" href="https://github.com/cperalta85/protolab-releases/releases">Notas de versión</a>
     </div>
-    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Versión 0.4.0</a> · macOS 13+ · Apple silicon e Intel</p>
+    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Versión 0.5.0</a> · macOS 13+ · Apple silicon e Intel</p>
     <p class="hero-meta" style="margin-top:6px">La primera vez, permite la app en Ajustes del Sistema › Privacidad y seguridad › «Abrir igualmente».</p>
   </div>
 </section>
