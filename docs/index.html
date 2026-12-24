@@ -9,6 +9,10 @@
 <meta property="og:description" content="Mapa de prototipo, presentación, links públicos, feedback con pines y pruebas de usabilidad en una sola app para Mac.">
 <meta property="og:image" content="https://protolab.tools/assets/og-icon.png">
 <meta property="og:url" content="https://protolab.tools/">
+<link rel="canonical" href="https://protolab.tools/">
+<link rel="alternate" hreflang="es" href="https://protolab.tools/">
+<link rel="alternate" hreflang="en" href="https://protolab.tools/en/">
+<link rel="alternate" hreflang="x-default" href="https://protolab.tools/en/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +59,8 @@ h2{font-size:clamp(34px,4.6vw,56px);font-weight:700;margin:18px 0 18px}
 .brand img{width:30px;height:30px}
 .nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
 .nav-links a:hover{color:var(--text)}
-.nav .btn{height:38px;padding:0 16px;font-size:14px;margin-left:auto}
+.nav .btn{height:38px;padding:0 16px;font-size:14px}
+.nav .lang{margin-left:auto;margin-right:-16px;font-size:14px;color:var(--muted)}.nav .lang:hover{color:var(--text)}
 
 /* Hero */
 .hero{position:relative;padding:150px 0 40px;text-align:center;isolation:isolate}
@@ -126,13 +131,6 @@ h2{font-size:clamp(34px,4.6vw,56px);font-weight:700;margin:18px 0 18px}
 .share-card small{display:block;color:#4be08a;font-size:10.5px;margin-top:3px}
 .share-card small::before{content:"● ";}
 
-/* Stack strip */
-.strip{padding:70px 0 30px;text-align:center}
-.strip p{font-size:13px;color:var(--dim);margin-bottom:22px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.strip ul{list-style:none;display:flex;justify-content:center;gap:14px 44px;flex-wrap:wrap;color:var(--muted);font:600 18px var(--display);letter-spacing:-.01em}
-.strip li{display:flex;align-items:center;gap:10px;opacity:.85}
-.strip li i{width:8px;height:8px;border-radius:50%;background:var(--grad)}
-
 /* Sections */
 section.block{padding:120px 0}
 .sec-head{max-width:760px;margin-bottom:60px}
@@ -168,6 +166,10 @@ section.block{padding:120px 0}
 .v-feedback .pin{position:absolute;animation:none}
 .bubble{position:absolute;left:52%;top:20%;background:#1c1634;color:var(--text);font-size:12px;border-radius:10px;padding:9px 11px;width:190px;box-shadow:0 14px 30px -8px rgba(20,11,43,.6)}
 .bubble small{display:block;color:var(--dim);font-size:10.5px;margin-bottom:2px}
+
+/* Código */
+.term{border-radius:14px;background:#0a0714;border:1px solid var(--line-2);font:13px/1.7 var(--mono);padding:20px;color:var(--muted);overflow:auto}
+.term .p{color:var(--pink)}.term .c{color:var(--text)}.term .ok{color:#4be08a}.term .d{color:var(--dim)}
 
 /* Split sections */
 .split{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
@@ -207,6 +209,9 @@ section.block{padding:120px 0}
 .seq i.on{background:var(--violet);color:#fff}
 
 /* synthetic */
+.biz{display:grid;grid-template-columns:1fr 1fr;gap:18px 60px;align-items:center;margin-top:80px}
+.biz .mock-box{margin-top:0}
+@media (max-width:1000px){.biz{grid-template-columns:1fr;margin-top:44px}}
 .personas{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
 .persona{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px;font-size:12.5px}
 .persona small{display:block;color:var(--dim);font-size:11px}
@@ -232,19 +237,6 @@ section.block{padding:120px 0}
 .step p{color:var(--muted);font-size:15px}
 .step code{font:500 13px var(--mono);color:var(--text);background:rgba(255,255,255,.06);padding:2px 6px;border-radius:5px}
 
-/* mac */
-.mac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.mini-card{border:1px solid var(--line);border-radius:16px;padding:24px;background:rgba(255,255,255,.02)}
-.mini-card h3{font-size:17px;font-weight:600;margin:14px 0 6px;letter-spacing:-.01em}
-.mini-card p{color:var(--muted);font-size:14px}
-kbd{font:500 12px var(--mono);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--text)}
-
-/* claude */
-.claude{border:1px solid var(--line-2);border-radius:24px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;background:radial-gradient(60% 80% at 100% 0%,rgba(255,92,136,.14),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(87,48,245,.2),transparent 60%),var(--bg-2)}
-.claude h2{font-size:clamp(30px,3.6vw,44px)}
-.term{border-radius:14px;background:#0a0714;border:1px solid var(--line-2);font:13px/1.7 var(--mono);padding:20px;color:var(--muted);overflow:auto}
-.term .p{color:var(--pink)}.term .c{color:var(--text)}.term .ok{color:#4be08a}.term .d{color:var(--dim)}
-
 /* CTA */
 .cta{text-align:center;padding:140px 0 120px;position:relative;isolation:isolate;overflow:hidden}
 .cta::before{content:"";position:absolute;left:50%;top:55%;width:900px;height:500px;transform:translate(-50%,-50%);background:var(--grad);filter:blur(140px);opacity:.25;z-index:-1;border-radius:50%}
@@ -264,37 +256,8 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
 
 /* responsive */
 
-/* Pestañas y Ayuda */
-.new{padding:90px 0 0}
-.new-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.new .card{padding:34px}
-.badge-new{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#140b2b;background:var(--grad);padding:6px 9px;border-radius:999px}
-.tabs-mock{margin-top:26px;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#0e0a1c}
-.tabs-bar{display:flex;align-items:flex-end;gap:2px;height:40px;padding:0 8px;background:#130e24;border-bottom:1px solid var(--line)}
-.tabs-bar .home{width:32px;height:30px;display:grid;place-items:center;color:var(--muted);margin-right:4px}
-.tabs-bar .home svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tab{display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:8px 8px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.tab.on{background:#0e0a1c;color:var(--text);border:1px solid var(--line);border-bottom:0}
-.tab i{flex:none;width:7px;height:7px;border-radius:50%;background:#4be08a;box-shadow:0 0 8px #4be08a}
-.tab i.sh{background:var(--pink);box-shadow:0 0 8px var(--pink)}
-.tabs-body{height:96px;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px;display:flex;align-items:center;justify-content:center;gap:28px}
-.tabs-body span{width:54px;height:66px;border-radius:6px;background:#f6f4fc;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
-.tabs-body span:nth-child(2){outline:2px solid var(--magenta);outline-offset:2px}
-.tabs-legend{display:flex;gap:16px;font-size:12px;color:var(--dim);padding:10px 12px;border-top:1px solid var(--line)}
-.tabs-legend span{display:flex;align-items:center;gap:6px}.tabs-legend i{width:7px;height:7px;border-radius:50%;background:#4be08a}.tabs-legend i.sh{background:var(--pink)}
-.help-mock{margin-top:26px;border:1px solid var(--line-2);border-radius:12px;background:#0e0a1c;display:grid;grid-template-columns:150px 1fr;overflow:hidden;min-height:176px}
-.help-nav{border-right:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-.help-search{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line-2);border-radius:7px;padding:5px 8px;margin-bottom:6px;color:var(--dim)}
-.help-nav a{padding:5px 8px;border-radius:6px}.help-nav a.on{background:rgba(217,41,238,.14);color:var(--text)}
-.help-page{padding:16px 18px;font-size:12.5px;color:var(--muted)}
-.help-page h5{font:600 15px var(--display);color:var(--text);margin-bottom:6px}
-.help-page .ln{height:7px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:9px}
-.help-page .offline{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:500 11px var(--mono);color:#4be08a}
-@media (max-width:1000px){.new-grid{grid-template-columns:1fr}}
-@media (max-width:640px){.help-mock{grid-template-columns:1fr}.help-nav{border-right:0;border-bottom:1px solid var(--line)}.tab:nth-of-type(4){display:none}}
-
 [id]{scroll-margin-top:90px}
-/* Tarjetas de novedades y de pruebas */
+/* Tarjetas de pruebas y funciones */
 .new4{margin-top:80px}
 .new4-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
 .new4-head h3{font:600 26px/1.15 var(--display);letter-spacing:-.02em}
@@ -325,19 +288,17 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
 @media (max-width:1000px){.new4-grid{grid-template-columns:1fr}}
 @media (max-width:1000px){
   .nav-links{display:none}
+  .nav .wrap{gap:16px}.nav .lang{margin-right:0}
   .win-body{grid-template-columns:1fr}.panel{display:none}
   .c-3,.c-2,.c-4{grid-column:span 6}
   .split,.split.rev{grid-template-columns:1fr;gap:44px}.split.rev .split-copy{order:0}
   .steps{grid-template-columns:1fr}
-  .mac-grid{grid-template-columns:1fr 1fr}
-  .claude{grid-template-columns:1fr;padding:32px}
 }
 @media (max-width:640px){
   .hero{padding-top:120px}
   .win-bar .seg,.win-bar .present{display:none}
   .kpis{grid-template-columns:1fr 1fr}
   .heat-wrap{grid-template-columns:1fr}
-  .mac-grid{grid-template-columns:1fr}
   section.block{padding:80px 0}
   .note{display:none}
   .v-steps{flex-wrap:wrap;gap:8px}.v-steps .ln{display:none}
@@ -354,12 +315,12 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
   <div class="wrap">
     <a href="#" class="brand"><img src="assets/ProtoLab-isotipo.svg" alt="">ProtoLab</a>
     <nav class="nav-links">
-      <a href="#novedades">Novedades</a>
       <a href="#funciones">Funciones</a>
       <a href="#pruebas">Pruebas de usabilidad</a>
       <a href="#sinteticas">Usuarios sintéticos</a>
       <a href="#como">Cómo funciona</a>
     </nav>
+    <a class="lang" href="en/" hreflang="en" lang="en">English</a>
     <a class="btn btn-primary" href="https://github.com/cperalta85/protolab-releases/releases/latest">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.61 2.79-.41 6.91 1.15 9.17.77 1.1 1.68 2.34 2.87 2.3 1.16-.05 1.59-.74 2.99-.74 1.39 0 1.79.74 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.45-3.69zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.29z"/></svg>
       Descargar
@@ -373,7 +334,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
   <div class="hero-glow"></div><div class="hero-grid"></div>
   <div class="wrap">
     <img class="hero-mark" src="assets/ProtoLab-isotipo.svg" alt="Isotipo de ProtoLab">
-    <a class="pill" href="#novedades"><b>Nuevo · v0.6.0</b> Lo pendiente y los resultados de tus prototipos, en el Inicio →</a>
+    <a class="pill" href="https://github.com/cperalta85/protolab-releases/releases/latest"><b>Nuevo · v0.7.0</b> Ahora también en inglés y con links propios →</a>
     <h1>Del prototipo a la <span class="grad-text">evidencia</span>, sin abrir la terminal.</h1>
     <p class="lead">ProtoLab convierte tus prototipos React + Vite o HTML en un mapa navegable. Preséntalos, compártelos con un link y ponlos a prueba con personas reales y usuarios sintéticos, todo desde una sola app.</p>
     <div class="hero-ctas">
@@ -385,7 +346,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
       </a>
     </div>
-    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Versión 0.6.0</a> · macOS 13 o posterior · Apple silicon e Intel · Requiere Node.js</p>
+    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Versión 0.7.0</a> · macOS 13 o posterior · Apple silicon e Intel · Requiere Node.js</p>
 
     <!-- App mock -->
     <div class="stage reveal">
@@ -437,64 +398,12 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
               <h4>Compartir</h4>
               <div class="share-card">
                 <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#140b2b" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM9 3h1v3H9zM8 8h3v2H8zM12 8h2v1h-2zM15 8h2v2h-2zM18 9h3v1h-3zM0 8h2v1H0zM3 9h3v2H3zM8 11h1v3H8zM10 12h3v1h-3zM14 11h2v3h-2zM17 12h4v2h-4zM9 15h2v2H9zM12 14h1v4h-1zM14 16h3v1h-3zM18 15h1v3h-1zM8 18h3v3H8zM13 19h3v2h-3zM17 19h4v2h-4z"/></svg>
-                <div><code>mi-tienda.trycloudflare.com</code><small>Link público activo</small></div>
+                <div><code>x7k2m9.protolab.tools</code><small>Link público activo</small></div>
               </div>
             </div>
           </aside>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<div class="strip">
-  <div class="wrap">
-    <p>Trabaja con lo que ya usas</p>
-    <ul><li><i></i>React + Vite</li><li><i></i>HTML estático</li><li><i></i>React Router</li><li><i></i>Cloudflare Tunnel</li><li><i></i>Claude</li><li><i></i>VS Code · Cursor · Zed</li></ul>
-  </div>
-</div>
-
-<!-- PESTAÑAS Y AYUDA (0.3.0) -->
-<section class="new" id="pestanas">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Tu espacio de trabajo</span>
-      <h2>Más prototipos a la vez.<br>Todas las respuestas a mano.</h2>
-    </div>
-    <div class="new-grid">
-      <article class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M9 5v4"/></svg></div>
-        <h3>Pestañas de prototipos</h3>
-        <p>Abre varios prototipos a la vez, cada uno en su pestaña, como en Figma. Sus servidores siguen encendidos y compartidos mientras saltas de uno a otro, y la casita te devuelve al Inicio.</p>
-        <div class="tabs-mock" aria-hidden="true">
-          <div class="tabs-bar">
-            <span class="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
-            <span class="tab on"><i class="sh"></i>Mi tienda</span>
-            <span class="tab"><i></i>Checkout v3</span>
-            <span class="tab"><i></i>Onboarding</span>
-            <span class="tab"><i></i>App móvil</span>
-          </div>
-          <div class="tabs-body"><span></span><span></span><span></span></div>
-          <div class="tabs-legend"><span><i></i>Servidor encendido</span><span><i class="sh"></i>Compartido por link</span></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></div>
-        <h3>Ayuda de ProtoLab integrada</h3>
-        <p>Una guía completa de todas las funciones, dentro de la app y sin conexión. Ábrela desde el menú Ayuda o con <kbd>⌘?</kbd>.</p>
-        <div class="help-mock" aria-hidden="true">
-          <div class="help-nav">
-            <span class="help-search">Buscar <kbd>⌘?</kbd></span>
-            <a>Primeros pasos</a><a class="on">Mapa del flujo</a><a>Compartir</a><a>Pruebas de usabilidad</a>
-          </div>
-          <div class="help-page">
-            <h5>Mapa del flujo</h5>
-            Tus vistas reales en un lienzo, con sus conexiones y notas.
-            <div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div>
-            <span class="offline">● Disponible sin conexión</span>
-          </div>
-        </div>
-      </article>
     </div>
   </div>
 </section>
@@ -512,7 +421,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
       <article class="card c-4 reveal">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="7" rx="1.5"/><rect x="15" y="13" width="6" height="7" rx="1.5"/><path d="M9 7.5c4 0 2 9 6 9"/></svg></div>
         <h3>Mapa de prototipo</h3>
-        <p>Tus vistas reales en un lienzo, conectadas con cables tipo «noodle». Detecta rutas, enlaces, <code style="font-family:var(--mono);font-size:13px">navigate()</code>, pestañas, modales y menús como estados de segundo nivel. Arrastra una interacción a otra vista y la navegación del prototipo cambia.</p>
+        <p>Tus vistas reales en un lienzo, conectadas con cables tipo «noodle». Detecta rutas, enlaces, <code style="font-family:var(--mono);font-size:13px">navigate()</code>, pestañas, modales y menús como estados de segundo nivel. Selecciona una vista y solo quedan destacadas sus conexiones.</p>
         <div class="visual v-steps"><span class="st"><b>1</b>Login</span><span class="ln"></span><span class="st"><b>2</b>Home</span><span class="ln"></span><span class="st"><b>3</b>Menú › Órdenes</span><span class="ln"></span><span class="st"><b>4</b>Devoluciones</span></div>
       </article>
       <article class="card c-2 reveal">
@@ -520,6 +429,30 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
         <h3>Presentar</h3>
         <p>Recorre el prototipo como en un modo presentación y cambia de casuística en vivo.</p>
         <div class="visual v-present"><span class="chip">Home</span><span class="arrow">→</span><span class="chip on">Productos › Modal</span></div>
+      </article>
+
+      <article class="card c-3 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Explorar estados</h3>
+        <p>En sitios HTML, ProtoLab pulsa los botones de cada página y agrega al mapa las pantallas que aparecen: modales, pestañas y menús.</p>
+        <div class="mock-box" aria-hidden="true">
+          <div class="q-label">Productos</div>
+          <div class="toggle-row"><b>Filtros abiertos</b><span>Estado</span></div>
+          <div class="toggle-row"><b>Modal «Eliminar»</b><span>Estado</span></div>
+          <div class="toggle-row"><b>Pestaña «Archivados»</b><span>Estado</span></div>
+        </div>
+      </article>
+      <article class="card c-3 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></div>
+        <h3>Camino feliz</h3>
+        <p>Marca los recorridos ideales, uno por objetivo. Se resaltan en el mapa, te guían al presentar y sirven de recorrido en las pruebas sintéticas.</p>
+        <div class="mock-box" aria-hidden="true">
+          <div class="q-label">Paso 2 de 3</div>
+          <div class="q-text">Registrarse y ver ventas</div>
+          <div class="toggle-row"><b>1 · Registro</b><span>✓</span></div>
+          <div class="toggle-row"><b>2 · Inicio</b><span>Ahora</span></div>
+          <div class="toggle-row"><b>3 · Primeras ventas</b><span></span></div>
+        </div>
       </article>
 
       <article class="card c-2 reveal">
@@ -674,76 +607,13 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
       </div>
     </div>
   </div>
-</section>
-
-<!-- NOVEDADES (0.6.0) -->
-<section class="block" id="novedades" style="padding-top:0">
-  <div class="wrap new4" style="margin-top:0">
-    <div class="new4-head reveal"><span class="badge-new">Nuevo en 0.6.0</span><h3>Abre la app y mira qué sigue.</h3></div>
-    <div class="new4-grid">
-      <article class="card reveal">
-        <h3>Pendientes</h3>
-        <p>El Inicio te avisa de los comentarios sin resolver, las sesiones moderadas sin revisar y el código que cambió desde el último análisis.</p>
-        <div class="mock-box" aria-hidden="true">
-          <div class="q-label">Pendientes</div>
-          <div class="toggle-row"><b>Comentarios sin resolver</b><span>3</span></div>
-          <div class="toggle-row"><b>Sesiones sin revisar</b><span>2</span></div>
-          <div class="toggle-row"><b>El código cambió</b><span>4 archivos</span></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <h3>Resultados a la vista</h3>
-        <p>Cada prototipo muestra el éxito estimado de su última prueba sintética y sus sesiones moderadas, para compararlos sin abrirlos.</p>
-        <div class="mock-box" aria-hidden="true">
-          <div class="q-label">Éxito estimado</div>
-          <div class="toggle-row"><b>Mi tienda</b><span>85 %</span></div>
-          <div class="toggle-row"><b>Checkout</b><span>62 %</span></div>
-          <div class="toggle-row"><b>Registro</b><span>40 %</span></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <h3>Links bajo control</h3>
-        <p>Ves qué prototipos están compartidos con un link público. Copia el link o deja de compartir desde su tarjeta.</p>
-        <div class="mock-box" aria-hidden="true">
-          <div class="q-label">Estado</div>
-          <div class="toggle-row"><b>Mi tienda</b><span>Compartido</span></div>
-          <div class="toggle-row"><b>Checkout</b><span>En ejecución</span></div>
-          <div class="toggle-row"><b>Registro</b><span>Apagado</span></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- Funciones de 0.5.0 -->
-<section class="block" style="padding-top:0">
-  <div class="wrap new4" style="margin-top:0">
-    <div class="new4-head reveal"><h3>Del flujo real al usuario real.</h3></div>
-    <div class="new4-grid">
-      <article class="card reveal">
-        <h3>Explorar estados</h3>
-        <p>En sitios HTML, ProtoLab pulsa los botones de cada página y agrega al mapa las pantallas que aparecen: modales, pestañas y menús.</p>
-        <div class="mock-box" aria-hidden="true">
-          <div class="q-label">Productos</div>
-          <div class="toggle-row"><b>Filtros abiertos</b><span>Estado</span></div>
-          <div class="toggle-row"><b>Modal «Eliminar»</b><span>Estado</span></div>
-          <div class="toggle-row"><b>Pestaña «Archivados»</b><span>Estado</span></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <h3>Camino feliz</h3>
-        <p>Marca los recorridos ideales, uno por objetivo. Se resaltan en el mapa, te guían al presentar y sirven de recorrido en las pruebas sintéticas.</p>
-        <div class="mock-box" aria-hidden="true">
-          <div class="q-label">Paso 2 de 3</div>
-          <div class="q-text">Registrarse y ver ventas</div>
-          <div class="toggle-row"><b>1 · Registro</b><span>✓</span></div>
-          <div class="toggle-row"><b>2 · Inicio</b><span>Ahora</span></div>
-          <div class="toggle-row"><b>3 · Primeras ventas</b><span></span></div>
-        </div>
-      </article>
-      <article class="card reveal">
+  <div class="wrap">
+      <article class="card biz reveal">
+        <div>
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></div>
         <h3>Perfiles de negocio</h3>
         <p>Usuarios sintéticos para productos B2B, con su rol, cuánto conocen el rubro y qué tan grave es equivocarse. Créalos con un paso a paso.</p>
+        </div>
         <div class="mock-box" aria-hidden="true">
           <div class="q-label">Operadora de catálogo</div>
           <div class="toggle-row"><b>Conocimiento del rubro</b><span>Experto</span></div>
@@ -751,7 +621,6 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
           <div class="toggle-row"><b>Viene de usar</b><span>Excel</span></div>
         </div>
       </article>
-    </div>
   </div>
 </section>
 
@@ -771,43 +640,6 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
   </div>
 </section>
 
-<!-- MAC -->
-<section class="block" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Hecha para Mac</span>
-      <h2>Se siente como una app nativa,<br>porque lo es.</h2>
-    </div>
-    <div class="mac-grid">
-      <div class="mini-card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div><h3>Menús y atajos</h3><p>Ajustes <kbd>⌘,</kbd>, abrir paquete <kbd>⌘O</kbd>, importar <kbd>⇧⌘O</kbd>, exportar <kbd>⌘E</kbd> y Ayuda <kbd>⌘?</kbd>.</p></div>
-      <div class="mini-card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><h3>Se actualiza sola</h3><p>Revisa nuevas versiones, te muestra las novedades e instala con un clic.</p></div>
-      <div class="mini-card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Todo en local</h3><p>Tus prototipos viven en tu equipo. Solo se publican cuando tú decides compartirlos.</p></div>
-      <div class="mini-card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg></div><h3>Paquetes .protolab</h3><p>Exporta código, mapa, casuísticas, feedback y versiones en un solo archivo portable.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ASISTENTE (MCP) -->
-<section class="block" style="padding-top:0">
-  <div class="wrap">
-    <div class="claude reveal">
-      <div>
-        <span class="eyebrow">Integración con tu asistente de IA</span>
-        <h2>Tu análisis cualitativo, escrito por tu asistente.</h2>
-        <p class="lead">Conecta ProtoLab por MCP con Claude, ChatGPT u otra app compatible desde Ajustes. Tu asistente lee la simulación pendiente, redacta la narrativa y los hallazgos, y el análisis aparece solo en la app.</p>
-      </div>
-      <div class="term" aria-label="Ejemplo de uso con un asistente de IA">
-        <div><span class="p">›</span> <span class="c">Analiza la simulación pendiente de ProtoLab</span></div>
-        <div class="d">⏺ protolab_listar_simulaciones</div>
-        <div class="d">⏺ protolab_obtener_simulacion <span class="c">checkout-v3</span></div>
-        <div class="d">  7 perfiles · 4 pantallas · 12 insights</div>
-        <div class="d">⏺ protolab_guardar_analisis</div>
-        <div><span class="ok">✓</span> <span class="c">Análisis guardado. Ya puedes verlo en ProtoLab.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CTA -->
 <section class="cta" id="descargar">
   <div class="wrap reveal">
@@ -821,7 +653,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
       </a>
       <a class="btn btn-ghost" href="https://github.com/cperalta85/protolab-releases/releases">Notas de versión</a>
     </div>
-    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Versión 0.6.0</a> · macOS 13+ · Apple silicon e Intel</p>
+    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Versión 0.7.0</a> · macOS 13+ · Apple silicon e Intel</p>
     <p class="hero-meta" style="margin-top:6px">La primera vez, permite la app en Ajustes del Sistema › Privacidad y seguridad › «Abrir igualmente».</p>
   </div>
 </section>
@@ -830,7 +662,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
 <footer>
   <div class="wrap">
     <a href="#" class="brand"><img src="assets/ProtoLab-isotipo.svg" alt="">ProtoLab</a>
-    <nav><a href="#funciones">Funciones</a><a href="#pruebas">Pruebas</a><a href="https://github.com/cperalta85/protolab-releases/releases">Versiones</a></nav>
+    <nav><a href="#funciones">Funciones</a><a href="#pruebas">Pruebas</a><a href="https://github.com/cperalta85/protolab-releases/releases">Versiones</a><a href="en/" hreflang="en" lang="en">English</a></nav>
     <span>© 2026 ProtoLab</span>
   </div>
 </footer>
@@ -844,7 +676,7 @@ footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach((el, i) => {
-    el.style.transitionDelay = (el.closest('.bento,.steps,.mac-grid') ? (i % 3) * 80 : 0) + 'ms';
+    el.style.transitionDelay = (el.closest('.bento,.steps') ? (i % 3) * 80 : 0) + 'ms';
     io.observe(el);
   });
 

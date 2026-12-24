@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<!-- Generado por build-en.mjs: no editar a mano. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtoLab — Prototypes you can present, share and test</title>
+<meta name="description" content="ProtoLab is the Mac app that turns your React + Vite or HTML prototypes into a navigable map, shares them with a link and tests them with real and synthetic users.">
+<meta property="og:title" content="ProtoLab — From prototype to evidence">
+<meta property="og:description" content="Prototype map, presentation, public links, feedback with pins and usability tests in a single Mac app.">
+<meta property="og:image" content="https://protolab.tools/assets/og-icon.png">
+<meta property="og:url" content="https://protolab.tools/en/">
+<link rel="canonical" href="https://protolab.tools/en/">
+<link rel="alternate" hreflang="es" href="https://protolab.tools/">
+<link rel="alternate" hreflang="en" href="https://protolab.tools/en/">
+<link rel="alternate" hreflang="x-default" href="https://protolab.tools/en/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0714; --bg-2:#100b1f; --surface:#151027; --surface-2:#1c1634;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --text:#f5f2ff; --muted:#a39bc2; --dim:#6f6890;
+  --violet:#5730f5; --violet-2:#7035f6; --purple:#a009f4; --magenta:#d929ee; --pink:#ff5c88; --amber:#ffac35; --deep:#3007ad;
+  --grad:linear-gradient(90deg,#a009f4 0%,#d929ee 32%,#ff5c88 65%,#ffac35 100%);
+  --grad-cool:linear-gradient(160deg,#3007ad,#5730f5 46%,#7035f6);
+  --radius:18px;
+  --display:'Inter Tight',Inter,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--grad)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.05}
+h2{font-size:clamp(34px,4.6vw,56px);font-weight:700;margin:18px 0 18px}
+.lead{color:var(--muted);font-size:clamp(17px,1.5vw,19px);max-width:620px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 Inter,sans-serif;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+.btn-primary{background:var(--text);color:#140b2b;box-shadow:0 10px 40px -10px rgba(217,41,238,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(217,41,238,.8)}
+.btn-ghost{color:var(--text);border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn svg{width:18px;height:18px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,7,20,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;height:72px;gap:40px}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px/1 var(--display);letter-spacing:-.02em}
+.brand img{width:30px;height:30px}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav .btn{height:38px;padding:0 16px;font-size:14px}
+.nav .lang{margin-left:auto;margin-right:-16px;font-size:14px;color:var(--muted)}.nav .lang:hover{color:var(--text)}
+
+/* Hero */
+.hero{position:relative;padding:150px 0 40px;text-align:center;isolation:isolate}
+.hero-glow{position:absolute;inset:-200px 0 auto;height:900px;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 40% at 30% 30%,rgba(160,9,244,.35),transparent 70%),radial-gradient(35% 35% at 72% 28%,rgba(255,92,136,.25),transparent 70%),radial-gradient(45% 40% at 50% 60%,rgba(87,48,245,.3),transparent 70%)}
+.hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(60% 50% at 50% 30%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(60% 50% at 50% 30%,#000 20%,transparent 80%);opacity:.6}
+.hero-mark{width:92px;height:92px;margin:0 auto 28px;filter:drop-shadow(0 20px 50px rgba(217,41,238,.45));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);font-size:13px;color:var(--muted);margin-bottom:26px}
+.pill b{font:600 11px/1 var(--mono);color:#140b2b;background:var(--grad);padding:5px 8px;border-radius:999px;letter-spacing:.04em}
+.hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:800;max-width:980px;margin:0 auto}
+.hero .lead{margin:26px auto 36px;max-width:660px}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-meta{margin-top:18px;font-size:13px;color:var(--dim)}
+
+/* App window mock */
+.stage{margin:72px auto 0;max-width:1120px;position:relative}
+.stage::before{content:"";position:absolute;inset:8% 6% -6%;background:var(--grad);filter:blur(90px);opacity:.28;z-index:-1;border-radius:50%}
+.window{border-radius:16px;border:1px solid var(--line-2);background:linear-gradient(#18122d,#110c21);box-shadow:0 50px 120px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;text-align:left}
+.win-bar{display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#3a3354}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.win-title{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:500}
+.win-title small{color:var(--dim);font-weight:400}
+.seg{display:flex;background:rgba(255,255,255,.05);border-radius:8px;padding:3px;margin-left:auto}
+.seg span{padding:4px 12px;border-radius:6px;font-size:12px}
+.seg span.on{background:rgba(255,255,255,.1);color:var(--text)}
+.win-btn{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600}
+.win-btn.share{background:var(--violet);color:#fff}
+.win-btn.present{border:1px solid var(--line-2);color:var(--text)}
+.win-body{display:grid;grid-template-columns:1fr 250px}
+.canvas{position:relative;aspect-ratio:1000/560;background-color:#0e0a1c;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;overflow:hidden}
+.canvas svg.wires{position:absolute;inset:0;width:100%;height:100%}
+.wire{fill:none;stroke-width:2.2;stroke-linecap:round}
+.wire.flow{stroke-dasharray:6 10;animation:dash 1.6s linear infinite}
+.wire.sub{stroke-dasharray:3 6;stroke:#7b70a8;stroke-width:1.6}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.node{position:absolute;width:14%;transform:translate(-50%,-50%)}
+.node .lbl{font:500 11px/1 Inter;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.node .lbl em{overflow:hidden;text-overflow:ellipsis}
+.node .lbl em{font:400 10px var(--mono);color:var(--dim);font-style:normal}
+.screen{aspect-ratio:3/3.4;border-radius:8px;background:#f6f4fc;padding:9% 9%;display:flex;flex-direction:column;gap:7%;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);overflow:hidden}
+.node.active .screen{outline:2px solid var(--magenta);outline-offset:3px}
+.s-bar{height:6%;border-radius:3px;background:#ddd8ef}
+.s-bar.w6{width:60%}.s-bar.w4{width:40%}.s-bar.w8{width:80%}
+.s-hero{flex:0 0 26%;border-radius:5px;background:linear-gradient(135deg,#7035f6,#d929ee)}
+.s-btn{height:9%;border-radius:4px;background:#5730f5;margin-top:auto}
+.s-row{display:flex;gap:6%;flex:0 0 18%}.s-row i{flex:1;border-radius:4px;background:#e7e3f5}
+.s-field{height:9%;border-radius:3px;border:1.5px solid #d6d0ea;background:#fff}
+.substate{position:absolute;width:11%;transform:translate(-50%,-50%);border:1.5px dashed #5d5487;border-radius:8px;padding:6px;background:rgba(21,16,39,.9);box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}
+.substate .lbl{font:500 10px/1.2 Inter;color:var(--muted);margin-bottom:5px}
+.substate .mini{aspect-ratio:4/2.4;border-radius:4px;background:#f6f4fc;display:grid;place-items:center}
+.substate .mini i{width:60%;height:55%;border-radius:3px;background:#fff;box-shadow:0 2px 8px rgba(48,7,173,.3);border-top:3px solid var(--pink)}
+.note{position:absolute;width:17%;transform:translate(-50%,-50%) rotate(-2deg);background:#2a1f12;border:1px solid rgba(255,172,53,.45);border-radius:8px;padding:8px 10px;font-size:10.5px;line-height:1.35;color:#ffd9a3}
+.note b{display:block;font:600 9px var(--mono);letter-spacing:.1em;color:var(--amber);margin-bottom:4px}
+.pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 4px;background:var(--pink);transform:translate(-50%,-100%) rotate(-45deg);box-shadow:0 6px 16px rgba(255,92,136,.6);display:grid;place-items:center;animation:pop 3s ease-in-out infinite}
+.pin span{transform:rotate(45deg);font:700 11px Inter;color:#fff}
+@keyframes pop{0%,100%{transform:translate(-50%,-100%) rotate(-45deg) scale(1)}50%{transform:translate(-50%,-110%) rotate(-45deg) scale(1.08)}}
+.panel{border-left:1px solid var(--line);padding:16px;font-size:12px;display:flex;flex-direction:column;gap:14px;background:#130e24}
+.panel h4{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.panel .row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.panel .row b{color:var(--text);font-weight:500}
+.tag{font:500 10px var(--mono);padding:3px 7px;border-radius:5px}
+.tag.p{background:rgba(87,48,245,.25);color:#b3a3ff}.tag.s{background:rgba(255,255,255,.08);color:var(--muted)}.tag.l{background:rgba(255,92,136,.18);color:#ff9bb6}
+.share-card{border:1px solid var(--line-2);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.03)}
+.qr{width:46px;height:46px;border-radius:6px;background:#fff;padding:5px;flex:none}
+.share-card code{font:500 10.5px var(--mono);color:var(--text);word-break:break-all}
+.share-card small{display:block;color:#4be08a;font-size:10.5px;margin-top:3px}
+.share-card small::before{content:"● ";}
+
+/* Sections */
+section.block{padding:120px 0}
+.sec-head{max-width:760px;margin-bottom:60px}
+.sec-head.center{text-align:center;margin-inline:auto}
+.sec-head.center .lead{margin-inline:auto}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--surface),var(--bg-2));padding:30px;overflow:hidden;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(217,41,238,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::after{opacity:1}
+.card h3{font-size:22px;font-weight:600;margin:16px 0 8px}
+.card p{color:var(--muted);font-size:15px}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line-2)}
+.ic svg{width:20px;height:20px;stroke:url(#g-ic);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-3{grid-column:span 3}.c-2{grid-column:span 2}.c-4{grid-column:span 4}
+.card .visual{margin-top:26px}
+
+/* card visuals */
+.v-present{display:flex;gap:10px;align-items:center}
+.v-present .chip{font-size:12px;padding:7px 12px;border-radius:8px;border:1px solid var(--line-2);color:var(--muted);background:rgba(255,255,255,.03)}
+.v-present .chip.on{border-color:var(--magenta);color:var(--text);background:rgba(217,41,238,.12)}
+.v-present .arrow{color:var(--dim)}
+.v-cases{display:flex;flex-wrap:wrap;gap:8px}
+.v-cases span{font:500 12px var(--mono);padding:6px 10px;border-radius:7px;background:rgba(255,255,255,.05);color:var(--muted)}
+.v-cases span.e{background:rgba(255,92,136,.15);color:#ff9bb6}.v-cases span.ld{background:rgba(87,48,245,.22);color:#b3a3ff}.v-cases span.em{background:rgba(255,172,53,.14);color:#ffc777}
+.v-steps{display:flex;align-items:center;gap:0;font:500 12px var(--mono);color:var(--muted)}
+.v-steps .st{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:7px;background:rgba(255,255,255,.05)}
+.v-steps .st b{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#140b2b;font-size:10px}
+.v-steps .ln{flex:1;min-width:14px;height:2px;background:repeating-linear-gradient(90deg,var(--line-2) 0 5px,transparent 5px 9px)}
+.v-feedback{position:relative;height:130px;border-radius:12px;background:#f6f4fc;padding:16px;display:flex;flex-direction:column;gap:10px}
+.v-feedback .pin{position:absolute;animation:none}
+.bubble{position:absolute;left:52%;top:20%;background:#1c1634;color:var(--text);font-size:12px;border-radius:10px;padding:9px 11px;width:190px;box-shadow:0 14px 30px -8px rgba(20,11,43,.6)}
+.bubble small{display:block;color:var(--dim);font-size:10.5px;margin-bottom:2px}
+
+/* Código */
+.term{border-radius:14px;background:#0a0714;border:1px solid var(--line-2);font:13px/1.7 var(--mono);padding:20px;color:var(--muted);overflow:auto}
+.term .p{color:var(--pink)}.term .c{color:var(--text)}.term .ok{color:#4be08a}.term .d{color:var(--dim)}
+
+/* Split sections */
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+.split.rev{grid-template-columns:1.15fr 1fr}
+.split.rev .split-copy{order:2}
+.checks{list-style:none;display:grid;gap:14px;margin-top:30px}
+.checks li{display:flex;gap:12px;color:var(--muted)}
+.checks li b{color:var(--text);font-weight:600}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:var(--grad) center/12px no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='6'/%3E%3C/svg%3E")}
+.checks li{position:relative}
+.checks li::after{content:"";position:absolute;left:6px;top:7px;width:8px;height:5px;border-left:2px solid #140b2b;border-bottom:2px solid #140b2b;transform:rotate(-45deg)}
+
+.panel-card{border:1px solid var(--line-2);border-radius:20px;background:linear-gradient(180deg,#17112b,#100b1f);padding:24px;box-shadow:0 40px 100px -40px rgba(87,48,245,.5)}
+.pc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.pc-head h4{font:600 15px var(--display)}
+.pc-head span{font:500 11px var(--mono);color:var(--dim)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.02)}
+.kpi small{display:block;font-size:11px;color:var(--dim);margin-bottom:4px}
+.kpi b{font:700 22px var(--display);letter-spacing:-.02em}
+.kpi i{font:500 10.5px var(--mono);font-style:normal;color:#4be08a;margin-left:4px}
+.heat-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.heat{position:relative;border-radius:12px;background:#f6f4fc;aspect-ratio:4/3.3;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:8px}
+.heat .blob{position:absolute;border-radius:50%;filter:blur(10px);mix-blend-mode:multiply}
+.heat .s-bar{height:8px}
+.heat .cap{position:absolute;left:8px;bottom:8px;right:8px;font:500 10px var(--mono);color:#3a2f63;background:rgba(255,255,255,.85);border-radius:6px;padding:5px 7px}
+.replay{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:12px}
+.replay .who{display:flex;align-items:center;gap:8px}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--grad-cool);display:grid;place-items:center;font:600 11px Inter}
+.wave{display:flex;align-items:center;gap:2px;height:30px}
+.wave i{flex:1;border-radius:2px;background:linear-gradient(var(--magenta),var(--violet));animation:wv 1.2s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.timeline{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.08)}
+.timeline::before{content:"";position:absolute;inset:0 38% 0 0;border-radius:3px;background:var(--grad)}
+.timeline .ev{position:absolute;top:-3px;width:2px;height:12px;background:#fff;opacity:.5}
+.seq{display:flex;gap:4px}.seq i{flex:1;height:22px;border-radius:5px;background:rgba(255,255,255,.06);display:grid;place-items:center;font:500 10px var(--mono);font-style:normal;color:var(--dim)}
+.seq i.on{background:var(--violet);color:#fff}
+
+/* synthetic */
+.biz{display:grid;grid-template-columns:1fr 1fr;gap:18px 60px;align-items:center;margin-top:80px}
+.biz .mock-box{margin-top:0}
+@media (max-width:1000px){.biz{grid-template-columns:1fr;margin-top:44px}}
+.personas{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.persona{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px;font-size:12.5px}
+.persona small{display:block;color:var(--dim);font-size:11px}
+.funnel{display:grid;gap:8px;margin-bottom:18px}
+.f-row{display:grid;grid-template-columns:92px 1fr 44px;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.f-bar{height:22px;border-radius:6px;background:rgba(255,255,255,.05);overflow:hidden}
+.f-bar i{display:block;height:100%;border-radius:6px;background:var(--grad);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .f-bar i{transform:scaleX(var(--v))}
+.f-row b{color:var(--text);text-align:right;font:600 12px var(--mono)}
+.insights{display:grid;gap:8px}
+.insight{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.insight b{color:var(--text);font-weight:500}
+.sev{flex:none;font:600 10px var(--mono);padding:3px 7px;border-radius:5px;margin-top:1px}
+.sev.h{background:rgba(255,92,136,.18);color:#ff9bb6}.sev.m{background:rgba(255,172,53,.16);color:#ffc777}.sev.lo{background:rgba(87,48,245,.25);color:#b3a3ff}
+.frameworks{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.frameworks span{font:500 12px var(--mono);padding:7px 11px;border-radius:8px;border:1px solid var(--line-2);color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--bg-2);position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font:500 13px var(--mono);color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.step h3{font-size:22px;font-weight:600;margin:14px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+.step code{font:500 13px var(--mono);color:var(--text);background:rgba(255,255,255,.06);padding:2px 6px;border-radius:5px}
+
+/* CTA */
+.cta{text-align:center;padding:140px 0 120px;position:relative;isolation:isolate;overflow:hidden}
+.cta::before{content:"";position:absolute;left:50%;top:55%;width:900px;height:500px;transform:translate(-50%,-50%);background:var(--grad);filter:blur(140px);opacity:.25;z-index:-1;border-radius:50%}
+.cta img{width:120px;height:120px;margin:0 auto 30px;filter:drop-shadow(0 24px 60px rgba(160,9,244,.5))}
+.cta h2{font-size:clamp(40px,6vw,76px);font-weight:800;max-width:900px;margin:0 auto 20px}
+.cta .lead{margin:0 auto 36px}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .brand{font-size:15px;color:var(--muted)}footer .brand img{width:22px;height:22px}
+footer nav{display:flex;gap:24px}footer nav a:hover{color:var(--text)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.f-bar i{transform:scaleX(var(--v))}}
+
+/* responsive */
+
+[id]{scroll-margin-top:90px}
+/* Tarjetas de pruebas y funciones */
+.new4{margin-top:80px}
+.new4-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.new4-head h3{font:600 26px/1.15 var(--display);letter-spacing:-.02em}
+.new4-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.new4 .card h3{margin-top:14px}
+.mock-box{margin-top:22px;border:1px solid var(--line-2);border-radius:12px;background:#0e0a1c;padding:14px;font-size:12px;color:var(--muted)}
+.q-label{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.q-text{color:var(--text);font-size:13px;margin-bottom:10px}
+.answer{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.answer .avatar{width:22px;height:22px;font-size:9.5px;flex:none}
+.answer .mic{display:flex;align-items:center;gap:6px;flex:1}
+.answer .mic .wave{height:18px;flex:1}
+.answer small{font:500 10px var(--mono);color:var(--dim)}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.toggle-row:last-child{border-bottom:0}
+.toggle-row b{color:var(--text);font-weight:500}
+.sw{width:30px;height:18px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--violet)}.sw.on::after{left:14px}
+.add-field{margin-top:8px;color:var(--dim);font-size:11.5px}
+.scroll-heat{display:grid;grid-template-columns:1fr 44px;gap:10px;align-items:stretch}
+.page-strip{position:relative;height:178px;border-radius:8px;overflow:hidden;background:#f6f4fc;padding:10px;display:flex;flex-direction:column;gap:8px}
+.page-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,45,85,.55) 0%,rgba(255,172,53,.5) 35%,rgba(217,41,238,.35) 62%,rgba(87,48,245,.25) 82%,rgba(87,48,245,.08) 100%);mix-blend-mode:multiply}
+.page-strip .fold{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(20,11,43,.45);z-index:1}
+.page-strip .fold span{position:absolute;right:6px;top:-9px;font:600 9.5px var(--mono);color:#140b2b;background:#fff;border-radius:4px;padding:1px 5px}
+.pct{display:flex;flex-direction:column;justify-content:space-between;font:600 11px var(--mono);color:var(--text);text-align:right;padding:4px 0}
+.pct span:nth-child(2){color:#ffc777}.pct span:nth-child(3){color:#e59bff}.pct span:nth-child(4){color:#b3a3ff}
+@media (max-width:1000px){.new4-grid{grid-template-columns:1fr}}
+@media (max-width:1000px){
+  .nav-links{display:none}
+  .nav .wrap{gap:16px}.nav .lang{margin-right:0}
+  .win-body{grid-template-columns:1fr}.panel{display:none}
+  .c-3,.c-2,.c-4{grid-column:span 6}
+  .split,.split.rev{grid-template-columns:1fr;gap:44px}.split.rev .split-copy{order:0}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .hero{padding-top:120px}
+  .win-bar .seg,.win-bar .present{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .heat-wrap{grid-template-columns:1fr}
+  section.block{padding:80px 0}
+  .note{display:none}
+  .v-steps{flex-wrap:wrap;gap:8px}.v-steps .ln{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="g-ic" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d929ee"/><stop offset=".55" stop-color="#ff5c88"/><stop offset="1" stop-color="#ffac35"/></linearGradient>
+  <linearGradient id="g-wire" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7035f6"/><stop offset=".5" stop-color="#d929ee"/><stop offset="1" stop-color="#ff5c88"/></linearGradient>
+</defs></svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="brand"><img src="../assets/ProtoLab-isotipo.svg" alt="">ProtoLab</a>
+    <nav class="nav-links">
+      <a href="#funciones">Features</a>
+      <a href="#pruebas">Usability tests</a>
+      <a href="#sinteticas">Synthetic users</a>
+      <a href="#como">How it works</a>
+    </nav>
+    <a class="lang" href="../" hreflang="es" lang="es">Español</a>
+    <a class="btn btn-primary" href="https://github.com/cperalta85/protolab-releases/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.61 2.79-.41 6.91 1.15 9.17.77 1.1 1.68 2.34 2.87 2.3 1.16-.05 1.59-.74 2.99-.74 1.39 0 1.79.74 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.45-3.69zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.29z"/></svg>
+      Download
+    </a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div><div class="hero-grid"></div>
+  <div class="wrap">
+    <img class="hero-mark" src="../assets/ProtoLab-isotipo.svg" alt="ProtoLab logo">
+    <a class="pill" href="https://github.com/cperalta85/protolab-releases/releases/latest"><b>New · v0.7.0</b> Now in English, with new share links →</a>
+    <h1>From prototype to <span class="grad-text">evidence</span>, without opening the terminal.</h1>
+    <p class="lead">ProtoLab turns your React + Vite or HTML prototypes into a navigable map. Present them, share them with a link and test them with real people and synthetic users, all from a single app.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://github.com/cperalta85/protolab-releases/releases/latest">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.61 2.79-.41 6.91 1.15 9.17.77 1.1 1.68 2.34 2.87 2.3 1.16-.05 1.59-.74 2.99-.74 1.39 0 1.79.74 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.45-3.69zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.29z"/></svg>
+        Download for Mac
+      </a>
+      <a class="btn btn-ghost" href="#funciones">See features
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
+    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Version 0.7.0</a> · macOS 13 or later · Apple silicon and Intel · Requires Node.js</p>
+
+    <!-- App mock -->
+    <div class="stage reveal">
+      <div class="window" role="img" aria-label="ProtoLab's prototype map with connected views, a modal state, a note and a comment">
+        <div class="win-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="win-title">My store <small>· localhost:5173</small></div>
+          <div class="seg"><span>Nodes</span><span class="on">Views</span></div>
+          <span class="win-btn present">▶ Present</span>
+          <span class="win-btn share">Share</span>
+        </div>
+        <div class="win-body">
+          <div class="canvas">
+            <svg class="wires" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+              <path class="wire flow" stroke="url(#g-wire)" d="M178 285 C 250 285, 250 165, 322 165"/>
+              <path class="wire flow" stroke="url(#g-wire)" d="M178 285 C 250 285, 250 422, 322 422"/>
+              <path class="wire flow" stroke="url(#g-wire)" d="M478 165 C 560 165, 560 255, 642 255"/>
+              <path class="wire flow" stroke="url(#g-wire)" d="M478 422 C 560 422, 560 255, 642 255"/>
+              <path class="wire flow" stroke="url(#g-wire)" d="M798 255 C 840 255, 830 125, 900 125"/>
+              <path class="wire sub" d="M730 340 C 730 400, 770 440, 805 455"/>
+            </svg>
+            <div class="node" style="left:10%;top:50%"><div class="lbl">Sign in <em>/login</em></div>
+              <div class="screen"><div class="s-bar w4"></div><div class="s-hero" style="flex-basis:18%"></div><div class="s-field"></div><div class="s-field"></div><div class="s-btn"></div></div></div>
+            <div class="node" style="left:40%;top:28%"><div class="lbl">Home <em>/</em></div>
+              <div class="screen"><div class="s-bar w6"></div><div class="s-hero"></div><div class="s-row"><i></i><i></i></div><div class="s-bar w8"></div><div class="s-bar w4"></div></div></div>
+            <div class="node" style="left:40%;top:74%"><div class="lbl">Onboarding <em>/welcome</em></div>
+              <div class="screen"><div class="s-hero" style="flex-basis:34%;background:linear-gradient(135deg,#ff5c88,#ffac35)"></div><div class="s-bar w8"></div><div class="s-bar w6"></div><div class="s-btn"></div></div></div>
+            <div class="node active" style="left:72%;top:44.6%"><div class="lbl">Products <em>/products</em></div>
+              <div class="screen"><div class="s-bar w6"></div><div class="s-row"><i></i><i></i><i></i></div><div class="s-row"><i></i><i></i><i></i></div><div class="s-row"><i></i><i></i><i></i></div><div class="s-btn"></div></div></div>
+            <div class="substate" style="left:84%;top:84%"><div class="lbl">Products › New product</div><div class="mini"><i></i></div></div>
+            <div class="node" style="left:94.5%;top:22%;width:8.5%"><div class="lbl">Details</div>
+              <div class="screen"><div class="s-hero"></div><div class="s-bar w8"></div><div class="s-btn"></div></div></div>
+            <div class="note" style="left:20%;top:13%"><b>DESIGN</b>Validate the onboarding copy with the product team.</div>
+            <div class="pin" style="left:77%;top:38%"><span>3</span></div>
+          </div>
+          <aside class="panel">
+            <div>
+              <h4>Interactions</h4>
+              <div class="row"><b>Create product</b><span class="tag p">primary</span></div>
+              <div class="row"><b>View details</b><span class="tag s">secondary</span></div>
+              <div class="row"><b>Back to home</b><span class="tag l">link</span></div>
+            </div>
+            <div>
+              <h4>Use cases</h4>
+              <div class="row">No products <span class="tag s">empty</span></div>
+              <div class="row">Error when saving <span class="tag l">error</span></div>
+            </div>
+            <div>
+              <h4>Share</h4>
+              <div class="share-card">
+                <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#140b2b" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM9 3h1v3H9zM8 8h3v2H8zM12 8h2v1h-2zM15 8h2v2h-2zM18 9h3v1h-3zM0 8h2v1H0zM3 9h3v2H3zM8 11h1v3H8zM10 12h3v1h-3zM14 11h2v3h-2zM17 12h4v2h-4zM9 15h2v2H9zM12 14h1v4h-1zM14 16h3v1h-3zM18 15h1v3h-1zM8 18h3v3H8zM13 19h3v2h-3zM17 19h4v2h-4z"/></svg>
+                <div><code>x7k2m9.protolab.tools</code><small>Public link active</small></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="block" id="funciones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Features</span>
+      <h2>The whole prototype cycle,<br>in one place.</h2>
+      <p class="lead">Import your project and ProtoLab reads the code, without modifying it, to build the map of views and connections. From there, everything else is one click away.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card c-4 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="7" rx="1.5"/><rect x="15" y="13" width="6" height="7" rx="1.5"/><path d="M9 7.5c4 0 2 9 6 9"/></svg></div>
+        <h3>Prototype map</h3>
+        <p>Your real views on a canvas, connected with noodle-style wires. It detects routes, links, <code style="font-family:var(--mono);font-size:13px">navigate()</code>, tabs, modals and menus as second-level states. Select a view and only its connections stay highlighted.</p>
+        <div class="visual v-steps"><span class="st"><b>1</b>Login</span><span class="ln"></span><span class="st"><b>2</b>Home</span><span class="ln"></span><span class="st"><b>3</b>Menu › Orders</span><span class="ln"></span><span class="st"><b>4</b>Returns</span></div>
+      </article>
+      <article class="card c-2 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></svg></div>
+        <h3>Present</h3>
+        <p>Walk through the prototype as in a presentation mode and switch use cases live.</p>
+        <div class="visual v-present"><span class="chip">Home</span><span class="arrow">→</span><span class="chip on">Products › Modal</span></div>
+      </article>
+
+      <article class="card c-3 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Explore states</h3>
+        <p>In HTML sites, ProtoLab presses the buttons on each page and adds the screens that appear to the map: modals, tabs and menus.</p>
+        <div class="mock-box" aria-hidden="true">
+          <div class="q-label">Products</div>
+          <div class="toggle-row"><b>Filters open</b><span>State</span></div>
+          <div class="toggle-row"><b>“Delete” modal</b><span>State</span></div>
+          <div class="toggle-row"><b>“Archived” tab</b><span>State</span></div>
+        </div>
+      </article>
+      <article class="card c-3 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></div>
+        <h3>Happy path</h3>
+        <p>Mark the ideal paths, one per goal. They're highlighted on the map, guide you when presenting and serve as the path in synthetic tests.</p>
+        <div class="mock-box" aria-hidden="true">
+          <div class="q-label">Step 2 of 3</div>
+          <div class="q-text">Sign up and see sales</div>
+          <div class="toggle-row"><b>1 · Sign-up</b><span>✓</span></div>
+          <div class="toggle-row"><b>2 · Home</b><span>Now</span></div>
+          <div class="toggle-row"><b>3 · First sales</b><span></span></div>
+        </div>
+      </article>
+
+      <article class="card c-2 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></div>
+        <h3>Share with a link</h3>
+        <p>Public tunnel with Cloudflare, QR code and direct links to a view or use case. Nothing to deploy.</p>
+      </article>
+      <article class="card c-2 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Use cases</h3>
+        <p>Errors, empty states, loading and edge cases per view. Record complete paths and replay them step by step.</p>
+        <div class="visual v-cases"><span>default</span><span class="ld">loading</span><span class="em">empty</span><span class="e">error</span><span>edge</span></div>
+      </article>
+      <article class="card c-2 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg></div>
+        <h3>Notes on the map</h3>
+        <p>Explanatory cards connected to one or more views, categorized as Design, Use cases, Development or Error.</p>
+      </article>
+
+      <article class="card c-3 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></div>
+        <h3>Feedback with pins</h3>
+        <p>Anyone who opens your link leaves a pin with their comment right where they saw it. Each pin is anchored to the element, so it stays in place at any screen size.</p>
+        <div class="visual v-feedback">
+          <div class="s-bar w6" style="height:10px"></div><div class="s-row" style="flex:0 0 46px"><i></i><i></i><i></i></div><div class="s-bar w8" style="height:10px"></div>
+          <div class="pin" style="left:38%;top:58%"><span>2</span></div>
+          <div class="bubble"><small>Camila · 2 min ago</small>I can't find where to filter by order status.</div>
+        </div>
+      </article>
+      <article class="card c-3 reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+        <h3>Straight to the code</h3>
+        <p>Each view and interaction links to its exact file and line in your editor. If the code changes outside ProtoLab, the map tells you which files changed and analyzes it again.</p>
+        <div class="visual term" style="padding:14px 16px;font-size:12px">
+          <div><span class="d">src/views/</span><span class="c">Products.jsx</span><span class="d">:42</span></div>
+          <div><span class="p">&lt;Button</span> onClick={() =&gt; navigate(<span class="ok">'/products/new'</span>)}<span class="p">&gt;</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- USABILITY -->
+<section class="block" id="pruebas" style="padding-top:40px">
+  <div class="wrap split">
+    <div class="split-copy reveal">
+      <span class="eyebrow">Moderated tests</span>
+      <h2>See exactly how people use your prototype.</h2>
+      <p class="lead">Set up a test with a cover and tasks, share the link and let participants complete it. ProtoLab records every movement and turns it into actionable metrics.</p>
+      <ul class="checks">
+        <li><span><b>Faithful replay</b> of every attempt: pointer, clicks, scroll and typing, in real time.</span></li>
+        <li><span><b>Heatmaps by state</b> of each view: the heat is drawn over the screen just as it looked.</span></li>
+        <li><span><b>Think aloud</b> with synchronized audio, and tasks presented as text or as video recorded from the app.</span></li>
+        <li><span><b>Exportable report</b> with metrics, comments, voice and heatmaps, ready to share.</span></li>
+      </ul>
+    </div>
+    <div class="panel-card reveal">
+      <div class="pc-head"><h4>Task 2 · Create a product</h4><span>12 participants</span></div>
+      <div class="kpis">
+        <div class="kpi"><small>Success</small><b>83%</b><i>▲ 12</i></div>
+        <div class="kpi"><small>Time (median)</small><b>48s</b></div>
+        <div class="kpi"><small>Lostness</small><b>0.21</b></div>
+        <div class="kpi"><small>SEQ</small><b>5.8</b></div>
+      </div>
+      <div class="heat-wrap">
+        <div class="heat">
+          <div class="s-bar w6"></div><div class="s-row" style="flex:0 0 22%"><i></i><i></i><i></i></div><div class="s-row" style="flex:0 0 22%"><i></i><i></i><i></i></div><div class="s-btn" style="height:12%;margin-top:6%;width:45%"></div>
+          <span class="blob" style="left:8%;top:58%;width:90px;height:70px;background:radial-gradient(#ff2d55,#ffac35 45%,transparent 70%)"></span>
+          <span class="blob" style="left:52%;top:22%;width:70px;height:56px;background:radial-gradient(#ffac35,#d929ee 50%,transparent 72%);opacity:.8"></span>
+          <span class="blob" style="left:20%;top:10%;width:50px;height:40px;background:radial-gradient(#7035f6,transparent 70%);opacity:.7"></span>
+          <span class="cap">Products · with “Filters” open</span>
+        </div>
+        <div class="replay">
+          <div class="who"><span class="avatar">MR</span><div>Martina R.<br><small style="color:var(--dim)">Attempt 1 · completed</small></div></div>
+          <div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:80%;animation-delay:.1s"></i><i style="height:55%;animation-delay:.2s"></i><i style="height:95%;animation-delay:.3s"></i><i style="height:35%;animation-delay:.4s"></i><i style="height:70%;animation-delay:.5s"></i><i style="height:50%;animation-delay:.6s"></i><i style="height:85%;animation-delay:.7s"></i><i style="height:30%;animation-delay:.8s"></i><i style="height:65%;animation-delay:.9s"></i><i style="height:45%;animation-delay:1s"></i><i style="height:75%;animation-delay:1.1s"></i></div>
+          <div class="timeline"><span class="ev" style="left:12%"></span><span class="ev" style="left:30%"></span><span class="ev" style="left:47%"></span><span class="ev" style="left:71%"></span></div>
+          <div><small style="color:var(--dim);font-size:11px">Ease (SEQ)</small><div class="seq" style="margin-top:6px"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="on">6</i><i>7</i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap new4">
+    <div class="new4-head reveal"><h3>More context in every session.</h3></div>
+    <div class="new4-grid">
+      <article class="card reveal">
+        <h3>Open questions</h3>
+        <p>Ask before the tasks, for context, or after them. Each person answers in writing or with the microphone, and in Results you see what each one answered.</p>
+        <div class="mock-box" aria-hidden="true">
+          <div class="q-label">After the tasks</div>
+          <div class="q-text">What was the hardest part of creating the product?</div>
+          <div class="answer"><span class="avatar">MR</span><span>I didn't know if the price included tax.</span></div>
+          <div class="answer"><span class="avatar" style="background:var(--grad)">JP</span><span class="mic"><span class="wave"><i style="height:40%"></i><i style="height:85%;animation-delay:.1s"></i><i style="height:55%;animation-delay:.2s"></i><i style="height:95%;animation-delay:.3s"></i><i style="height:35%;animation-delay:.4s"></i><i style="height:70%;animation-delay:.5s"></i><i style="height:50%;animation-delay:.6s"></i><i style="height:80%;animation-delay:.7s"></i></span><small>0:24</small></span></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>Participant details</h3>
+        <p>Choose what you ask each participant for: role, company, country or any you add, each with its own switch.</p>
+        <div class="mock-box" aria-hidden="true">
+          <div class="toggle-row"><b>Name</b><span class="sw on"></span></div>
+          <div class="toggle-row"><b>Role</b><span class="sw on"></span></div>
+          <div class="toggle-row"><b>Company</b><span class="sw"></span></div>
+          <div class="toggle-row"><b>Country</b><span class="sw on"></span></div>
+          <div class="add-field">+ Add detail</div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>Scroll heatmap</h3>
+        <p>Find out how far down each person went, with the percentage of participants who reached each height of the page.</p>
+        <div class="mock-box scroll-heat" aria-hidden="true">
+          <div class="page-strip">
+            <div class="s-bar w6"></div><div class="s-hero" style="flex:0 0 22%"></div><div class="s-row" style="flex:0 0 14%"><i></i><i></i><i></i></div><div class="s-bar w8"></div><div class="s-row" style="flex:0 0 14%"><i></i><i></i></div><div class="s-bar w4"></div>
+            <div class="fold" style="top:34%"><span>Fold</span></div>
+          </div>
+          <div class="pct"><span>100%</span><span>78%</span><span>46%</span><span>21%</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SYNTHETIC -->
+<section class="block" id="sinteticas">
+  <div class="wrap split rev">
+    <div class="split-copy reveal">
+      <span class="eyebrow">Synthetic tests</span>
+      <h2>Find friction before you call anyone.</h2>
+      <p class="lead">Synthetic users with their own profiles go through your flows. ProtoLab audits the real DOM of each view and delivers a funnel, estimated time, a think-aloud per profile and insights prioritized by severity.</p>
+      <div class="frameworks"><span>Nielsen's heuristics</span><span>WCAG 2.2</span><span>Hick's law</span><span>Cognitive load</span><span>Fernández-Huerta readability</span></div>
+      <ul class="checks">
+        <li><span><b>Profiles made to measure</b>: age, reading speed, patience, screen reader and more.</span></li>
+        <li><span><b>Analysis with your AI assistant</b> (optional), over MCP or with the API.</span></li>
+      </ul>
+    </div>
+    <div class="panel-card reveal" id="funnelCard">
+      <div class="pc-head"><h4>Flow · Checkout</h4><span>7 profiles</span></div>
+      <div class="personas">
+        <div class="persona"><span class="avatar">AL</span><div>Ana, 67<small>Slow reader</small></div></div>
+        <div class="persona"><span class="avatar" style="background:var(--grad)">JP</span><div>Joaquín, 29<small>Little patience</small></div></div>
+        <div class="persona"><span class="avatar" style="background:linear-gradient(135deg,#ff5c88,#ffac35)">SV</span><div>Sofía, 41<small>Screen reader</small></div></div>
+      </div>
+      <div class="funnel">
+        <div class="f-row">Cart<div class="f-bar"><i style="--v:1"></i></div><b>100%</b></div>
+        <div class="f-row">Shipping<div class="f-bar"><i style="--v:.86"></i></div><b>86%</b></div>
+        <div class="f-row">Payment<div class="f-bar"><i style="--v:.57"></i></div><b>57%</b></div>
+        <div class="f-row">Confirmation<div class="f-bar"><i style="--v:.43"></i></div><b>43%</b></div>
+      </div>
+      <div class="insights">
+        <div class="insight"><span class="sev h">HIGH</span><span><b>Payment:</b> the card field has no accessible label (WCAG 1.3.1).</span></div>
+        <div class="insight"><span class="sev m">MEDIUM</span><span><b>Shipping:</b> 9 options in a single selector increase decision time.</span></div>
+        <div class="insight"><span class="sev lo">LOW</span><span><b>Cart:</b> the help text is hard to read for slow readers.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+      <article class="card biz reveal">
+        <div>
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></div>
+        <h3>Business profiles</h3>
+        <p>Synthetic users for B2B products, with their role, how well they know the industry and how serious a mistake is. Create them step by step.</p>
+        </div>
+        <div class="mock-box" aria-hidden="true">
+          <div class="q-label">Catalog operator</div>
+          <div class="toggle-row"><b>Industry knowledge</b><span>Expert</span></div>
+          <div class="toggle-row"><b>Volume</b><span>High</span></div>
+          <div class="toggle-row"><b>Used to</b><span>Excel</span></div>
+        </div>
+      </article>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="block" id="como">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>From folder to test in minutes.</h2>
+      <p class="lead">No terminal, no setup and no changes to your files.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Import your prototype</h3><p>Choose the folder of a React + Vite project or an HTML site. Link it or create an independent copy. You can also open a package: <code>.protolab</code>.</p></div>
+      <div class="step reveal"><h3>ProtoLab understands it</h3><p>It reads routes, links and states, builds the map and starts the server for you. The analysis is saved separately: your code stays intact.</p></div>
+      <div class="step reveal"><h3>Present, share and test</h3><p>Create a public link, get feedback with pins, run moderated or synthetic tests and export the report.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="descargar">
+  <div class="wrap reveal">
+    <img src="../assets/ProtoLab-icon.svg" alt="ProtoLab app icon">
+    <h2>Stop explaining your prototype. <span class="grad-text">Show it.</span></h2>
+    <p class="lead">Download ProtoLab, drag it to Applications and import your first prototype.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://github.com/cperalta85/protolab-releases/releases/latest">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.61 2.79-.41 6.91 1.15 9.17.77 1.1 1.68 2.34 2.87 2.3 1.16-.05 1.59-.74 2.99-.74 1.39 0 1.79.74 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.45-3.69zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.29z"/></svg>
+        Download for Mac
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/cperalta85/protolab-releases/releases">Release notes</a>
+    </div>
+    <p class="hero-meta"><a href="https://github.com/cperalta85/protolab-releases/releases/latest">Version 0.7.0</a> · macOS 13+ · Apple silicon and Intel</p>
+    <p class="hero-meta" style="margin-top:6px">The first time, allow the app in System Settings › Privacy & Security › “Open Anyway”.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#" class="brand"><img src="../assets/ProtoLab-isotipo.svg" alt="">ProtoLab</a>
+    <nav><a href="#funciones">Features</a><a href="#pruebas">Tests</a><a href="https://github.com/cperalta85/protolab-releases/releases">Releases</a><a href="../" hreflang="es" lang="es">Español</a></nav>
+    <span>© 2026 ProtoLab</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (el.closest('.bento,.steps') ? (i % 3) * 80 : 0) + 'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+</script>
+</body>
+</html>
